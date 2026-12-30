@@ -364,5 +364,14 @@ class RouteTests(unittest.TestCase):
         self.assertEqual(out["state"]["status"]["spend"]["rate"], 31.0)
 
 
+class TabBarTests(unittest.TestCase):
+    def test_tabs_that_do_not_fit_go_to_the_next_row(self):
+        """視窗窄的時候每個分頁都看得到：放不下就換行，不藏到畫面外。"""
+        bar = [line for line in C.PAGE.splitlines() if line.startswith("nav{")]
+        self.assertEqual(len(bar), 1)
+        self.assertIn("flex-wrap:wrap", bar[0])
+        self.assertNotIn("overflow-x", bar[0])
+
+
 if __name__ == "__main__":
     unittest.main()

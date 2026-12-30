@@ -66,7 +66,7 @@ class Facts(unittest.TestCase):
         self.assertEqual([row[0] for row in got], ["考試", "值班"])
         lines = line_cooldown.fact_lines(got)
         self.assertIn("「考試」的事別提（", lines[0])
-        self.assertIn(time.strftime("到 %m/%d 為止", time.localtime(self.now + DAY)), lines[1])
+        self.assertIn("到 " + time.strftime("%m/%d", time.localtime(self.now + DAY)) + " 為止", lines[1])
         self.assertIn(time.strftime("%m/%d", time.localtime(self.now - DAY)), lines[0])
 
     def test_idle_wake_sees_same_facts(self):

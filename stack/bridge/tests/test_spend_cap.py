@@ -473,13 +473,77 @@ class EvalFileTests(Base):
         self.assertFalse(os.path.exists(os.path.join(self.tmp.name, "archive.sqlite3-eval")))
 
 
+class ByModelTests(Base):
+    """每月上限跟著模型：Sonnet 180、150 提醒；Haiku 80；月中換回 Haiku 不會一換就停。"""
+
+    def setUp(self):
+        super().setUp()
+        brain = mock.patch("ob_brain.model", return_value="claude-haiku-5-5")
+        self.brain = brain.start()
+        self.addCleanup(brain.stop)
+        SP.panel_act(self.ctx.db, "cap_claude", "80")
+        SP.panel_act(self.ctx.db, "cap_claude_sonnet", "180")
+        SP.panel_act(self.ctx.db, "warn_claude_sonnet", "150")
+
+    def gate(self, model):
+        return SP.turn_gate(self.ctx.db, model, 0, NOW)[1]
+
+    def spent(self, usd, model="claude-sonnet-5-6"):
+        """讓這個月剛好花到 usd。"""
+        self.ctx.db.execute("DELETE FROM usage")
+        self.use(model, 0, 0, 1_000_000)
+        one = self.usd("claude")
+        self.ctx.db.execute("DELETE FROM usage")
+        self.use(model, 0, 0, int(round(1_000_000 * usd / one)))
+        self.assertAlmostEqual(self.usd("claude"), usd, places=2)
+
+    def test_haiku_month_keeps_its_own_limit(self):
+        self.spent(79, "claude-haiku-5-5")
+        self.assertEqual(self.gate("claude-haiku-5-5"), "pass")
+        self.spent(81, "claude-haiku-5-5")
+        self.assertEqual(self.gate("claude-haiku-5-5"), "block")
+        self.assertEqual(self.gate("claude-sonnet-5-6"), "pass")   # 這一次要用 Sonnet：看 180
+
+    def test_sonnet_month_reminds_at_150_and_stops_at_180(self):
+        self.brain.return_value = "claude-sonnet-5-6"
+        self.spent(149)
+        self.assertEqual(SP.warn_due(self.ctx.db, NOW), [])
+        self.spent(151)
+        self.assertIn("US$180", SP.warn_due(self.ctx.db, NOW)[0])
+        self.assertEqual(SP.warn_due(self.ctx.db, NOW), [])
+        self.assertEqual(self.gate("claude-sonnet-5-6"), "pass")
+        self.spent(181)
+        self.assertEqual(self.gate("claude-sonnet-5-6"), "block")
+        self.assertEqual(SP.stopped_accounts(self.ctx.db, NOW), ["claude"])
+
+    def test_back_to_haiku_in_the_same_month_does_not_stop_her(self):
+        self.spent(120)
+        self.assertEqual(self.gate("claude-haiku-5-5"), "pass")
+        self.assertEqual(SP.cap(self.ctx.db, "claude", NOW + 40 * 86400), 80)   # 下個月就看 Haiku 的
+
+    def test_evals_on_sonnet_do_not_change_the_limit(self):
+        self.use("claude-sonnet-5-6", 0, 0, 1000, purpose="eval")
+        self.assertEqual(SP.cap(self.ctx.db, "claude", NOW), 80)
+
+    def test_deepseek_has_nothing_to_do_with_it(self):
+        self.brain.return_value = "claude-sonnet-5-6"
+        self.assertEqual(SP.cap(self.ctx.db, "deepseek", NOW), 10)
+
+    def test_the_page_shows_all_three_numbers_and_which_one_counts(self):
+        row = SP.panel_state(self.ctx.db, NOW)["accounts"][0]
+        self.assertEqual((row["cap_key"], row["cap"], [c[4] for c in row["caps"]]), ("claude", 80, [80, 180, 150]))
+        self.brain.return_value = "claude-sonnet-5-6"
+        row = SP.panel_state(self.ctx.db, NOW)["accounts"][0]
+        self.assertEqual((row["cap_key"], row["cap"]), ("claude_sonnet", 180))
+
+
 class PanelTests(Base):
     def test_the_panel_has_card_and_routes(self):
         import line_control_page
         source = line_control_page.PAGE
         self.assertIn("💰 本月花費", source)
         self.assertIn("drawSpend(S.spend)", source)
-        for op in ("spend_release", "spend_warn", '"spend_cap_"+a.key' if source is line_control_page.PAGE
+        for op in ("spend_release", "spend_warn", 'save("spend_"+k' if source is line_control_page.PAGE
                    else "spend_cap_${a.key}", "spend_price_", "spend_model", "這個月先放行", "到上限，先停了"):
             self.assertIn(op, source)
 

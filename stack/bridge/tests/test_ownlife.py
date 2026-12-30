@@ -213,7 +213,7 @@ class PanelTests(Base):
             self.assertNotIn(retired, keys)
         self.assertEqual(dict((r[0], r[2]) for r in state["choices"])["day_min"], OL.CHOICES["day_min"][1])
         self.assertEqual(dict((r[0], r[2]) for r in state["choices"])["day_cap"], OL.CHOICES["day_cap"][1])
-        self.assertIn("只能選", OL.panel_act(self.db, OWNER, "ownlife_day_cap", "5"))
+        self.assertIn("只能選", OL.panel_act(self.db, OWNER, "ownlife_day_cap", "7"))
         self.assertEqual(OL.get(self.db, OWNER, "day_cap"), OL.CHOICES["day_cap"][1])
         OL.panel_act(self.db, OWNER, "ownlife_day_min", "0.8")
         self.assertEqual(OL.num(self.db, OWNER, "day_min"), 0.8)

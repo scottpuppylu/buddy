@@ -4,7 +4,7 @@
   認不出來的模型列「未分類」：照樣列出來，不算進上限（面板可以把它歸到某個帳戶）。
 - 月份照本地時間（每月 1 日 00:00 起）。
 - 評測（purpose=eval、評測腳本寫的 eval_usage.jsonl）照記、分開顯示，不算進上限。
-- 到 80%：每個帳戶每個月提醒一次（spend_warn 開著才發，固定文字只有數字）。
+- 快到上限（八成；用 Sonnet 的月份看自己設的金額）：每個帳戶每個月提醒一次（spend_warn 開著才發，固定文字只有數字）。
 - 到 100%：背景工作（夜間整理、深度研究）停，大腦的每一輪（聊天、做事、醒來）也由 turn_gate 擋（到上限只擋）；
   被擋下的記 skipped:spend_cap；面板可「這個月先放行」；換月自動解除（旗標都帶月份）。
 
@@ -86,9 +86,13 @@ def time_rate(acct, ts, model=""):
 
 # 參數：(標籤, 預設, 最小, 最大)；0＝這個帳戶不設上限
 CAPS = {"claude": ("Claude 每月上限（美元）", 20.0, 0, 1000), "deepseek": ("DeepSeek 每月上限（美元）", 10.0, 0, 1000)}
+# Sonnet 比 Haiku 貴十幾倍：這個月用過 Sonnet（或現在選它），Claude 那個帳戶就看這兩個數字。
+# 月中換回 Haiku 也看到月底，不然已經花的錢會馬上超過 Haiku 那個上限、一換就停。
+SONNET_CAP = ("用 Sonnet 的月份，Claude 每月上限（美元）", 60.0, 0, 1000)
+SONNET_WARN = ("用 Sonnet 的月份，花到多少先提醒（美元）", 50.0, 0, 1000)
 WARN_PCT = 80
 STOP_PCT = 100
-SWITCH_LABELS = {"warn": "到 80% 時提醒一次"}
+SWITCH_LABELS = {"warn": "快到上限時提醒一次"}
 
 # 被擋下的背景工作（面板和報告用的名稱）
 # 主動訊息（reachout）不在這裡：整月上限不擋主動訊息（照實記在各自的用途、
@@ -195,13 +199,41 @@ def model_map(db):
     return {str(k): v for k, v in (data.items() if isinstance(data, dict) else []) if v in ACCOUNTS}
 
 
-def cap(db, account):
-    label, default, lo, hi = CAPS[account]
+def _amount(db, name, spec):
+    _label, default, lo, hi = spec
     try:
-        value = float(_get(db, f"spend_cap_{account}", "") or default)
+        value = float(_get(db, name, "") or default)
     except ValueError:
         return default
     return value if math.isfinite(value) and lo <= value <= hi else default
+
+
+def sonnet_month(db, now=None, model=""):
+    """這個月的 Claude 上限要不要看 Sonnet 那一組：這一次要用、現在選的、或這個月用過（評測不算）。"""
+    import ob_brain  # noqa: PLC0415 - 只有這裡要知道她現在用哪個模型
+    if "sonnet" in str(model or "").lower() or "sonnet" in ob_brain.model():
+        return True
+    start, end = month_bounds(now)
+    try:
+        rows = db.execute("SELECT DISTINCT purpose FROM usage WHERE ts >= ? AND ts < ? AND lower(model) LIKE '%sonnet%'",
+                          (int(start), int(end))).fetchall()
+    except sqlite3.Error:
+        return False
+    return any(not is_eval(row[0]) for row in rows)
+
+
+def cap(db, account, now=None, model=""):
+    if account == "claude" and sonnet_month(db, now, model):
+        return _amount(db, "spend_cap_claude_sonnet", SONNET_CAP)
+    return _amount(db, f"spend_cap_{account}", CAPS[account])
+
+
+def warn_at(db, account, limit, now=None):
+    """花到多少美元提醒一次；0＝不提醒。Sonnet 那一組自己有數字，其他是上限的八成。"""
+    if account == "claude" and sonnet_month(db, now):
+        at = _amount(db, "spend_warn_claude_sonnet", SONNET_WARN)
+        return min(at, limit) if limit else at
+    return limit * WARN_PCT / 100
 
 
 def warn_on(db):
@@ -477,7 +509,7 @@ def month_spend(target, now=None, path=None, include_eval=True):
     out = {"month": month_key(now), "accounts": {}, "other": sorted(([m, c, t] for m, (c, t) in other.items()),
                                                                      key=lambda r: -r[2])}
     for acct, bucket in accts.items():
-        limit = cap(db, acct) if db is not None else CAPS[acct][1]
+        limit = cap(db, acct, now) if db is not None else CAPS[acct][1]
         pct = (bucket["usd"] * 100 / limit) if limit else 0.0
         out["accounts"][acct] = {
             **bucket, "usd": round(bucket["usd"], 6), "eval_usd": round(bucket["eval_usd"], 6),
@@ -549,7 +581,7 @@ def turn_gate(target, model, est_usd=0.0, now=None):
         acct = account(model, model_map(db))
         if acct not in ACCOUNTS:
             return True, "pass", ""
-        limit = cap(db, acct)
+        limit = cap(db, acct, now, model)
         if not limit or released(db, acct, now):
             return True, "pass", ""
         info = month_spend(db, now, include_eval=False)["accounts"][acct]
@@ -782,6 +814,8 @@ def month_report(target, now=None, path=None):
 
 # ---- 80% 提醒 ----------------------------------------------------------------------------
 def warn_text(acct, info):
+    if not info["cap"]:
+        return f"💰 本月 {ACCOUNT_LABELS[acct]} 花到 US${info['usd']:.2f} 了（沒有設上限，不會停）。"
     return (f"💰 本月 {ACCOUNT_LABELS[acct]} 花費到上限的 {int(info['pct'])}%："
             f"US${info['usd']:.2f}／US${info['cap']:g}。"
             f"到 100% 會先停：聊天、做事、她自己醒來，還有夜間整理和深度研究；"
@@ -789,14 +823,15 @@ def warn_text(acct, info):
 
 
 def warn_due(target, now=None):
-    """該發的 80% 提醒（每個帳戶每個月一次）：先記 meta 再回傳文字，發不出去也不會重發。"""
+    """該發的花費提醒（每個帳戶每個月一次）：先記 meta 再回傳文字，發不出去也不會重發。"""
     db = _db(target)
     if db is None or not warn_on(db):
         return []
     spend = month_spend(db, now, include_eval=False)
     out = []
     for acct, info in spend["accounts"].items():
-        if _over(info, WARN_PCT) and not warned(db, acct, now):
+        at = warn_at(db, acct, info["cap"], now)
+        if at and info["usd"] >= at and not warned(db, acct, now):
             _set(db, f"spend_warned:{month_key(now)}:{acct}", int(time.time()))
             out.append(warn_text(acct, info))
     return out
@@ -811,6 +846,7 @@ def panel_state(target, now=None):
     table = prices(db)
     stop = stopped_accounts(db, now, spend)
     accounts = []
+    sonnet = sonnet_month(db, now)
     for acct in ACCOUNTS:
         info = spend["accounts"][acct]
         accounts.append({"key": acct, "label": ACCOUNT_LABELS[acct], "usd": round(info["usd"], 4),
@@ -820,7 +856,11 @@ def panel_state(target, now=None):
                          "purposes": [[k, c, round(u, 4)] for k, c, u in info["purposes"]],
                          "warned": warned(db, acct, now), "released": released(db, acct, now),
                          "over": _over(info, STOP_PCT), "stopped": acct in stop,
-                         "cap_label": CAPS[acct][0], "cap_lo": CAPS[acct][2], "cap_hi": CAPS[acct][3]})
+                         "cap_key": "claude_sonnet" if acct == "claude" and sonnet else acct,
+                         "cap_lo": CAPS[acct][2], "cap_hi": CAPS[acct][3],
+                         "caps": [[f"cap_{acct}", *_field(db, f"spend_cap_{acct}", CAPS[acct])]] + ([
+                             ["cap_claude_sonnet", *_field(db, "spend_cap_claude_sonnet", SONNET_CAP)],
+                             ["warn_claude_sonnet", *_field(db, "spend_warn_claude_sonnet", SONNET_WARN)]] if acct == "claude" else [])})
     rows = [[k, PRICE_NAMES.get(k, k), *table[k]] for k in ACCOUNTS]
     rows += [[k, PRICE_NAMES.get(k, k), *v] for k, v in table.items() if k not in ACCOUNTS]
     return {"month": spend["month"], "accounts": accounts, "other": spend["other"][:20],
@@ -829,6 +869,10 @@ def panel_state(target, now=None):
             "stopped_work": list(STOPPED_WORK.values()),
             "skips": [[STOPPED_WORK.get(k, k), v] for k, v in skips(db, now).items()],
             "models": model_map(db)}
+
+
+def _field(db, name, spec):
+    return [spec[0], spec[2], spec[3], _amount(db, name, spec)]
 
 
 def _numbers(value):
@@ -844,21 +888,21 @@ def panel_act(target, op, value, now=None):
     db = _db(target)
     if db is None:
         return "讀不到資料庫，現在不能改。"
-    if op in ("cap_claude", "cap_deepseek"):
-        acct = op.removeprefix("cap_")
-        label, _default, lo, hi = CAPS[acct]
+    fields = {**{f"cap_{acct}": spec for acct, spec in CAPS.items()}, "cap_claude_sonnet": SONNET_CAP, "warn_claude_sonnet": SONNET_WARN}
+    if op in fields:
+        label, _default, lo, hi = fields[op]
         try:
             number = float(str(value).strip())
         except ValueError:
             return f"{label}要是數字（{lo}～{hi}）。"
         if not math.isfinite(number) or not lo <= number <= hi:
-            return f"{label}要在 {lo}～{hi} 之間（0＝不設上限）。"
-        _set(db, f"spend_cap_{acct}", f"{number:g}")
-        return f"{label}改成 {number:g}。" if number else f"{ACCOUNT_LABELS[acct]} 不設每月上限了。"
+            return f"{label}要在 {lo}～{hi} 之間（0＝不設）。"
+        _set(db, f"spend_{op}", f"{number:g}")
+        return f"{label}改成 {number:g}。" if number else f"{label}：不設了。"
     if op == "warn":
         on = value is True or str(value).lower() in ("1", "true", "on")
         _set(db, "spend_warn", "1" if on else "0")
-        return "到 80% 會提醒一次。" if on else "到 80% 不提醒了（到 100% 照樣停背景工作）。"
+        return "快到上限時會提醒一次。" if on else "快到上限時不提醒了（到上限照樣停背景工作）。"
     if op == "release":
         acct = str(value or "")
         targets = list(ACCOUNTS) if acct in ("", "all") else [acct]

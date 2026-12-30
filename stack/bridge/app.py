@@ -2891,7 +2891,7 @@ def ig_hooks(db, http, channels):
 
 
 def app_panel(app, db):
-    """手機 App 的設定頁（app_pages.Pages）：和網頁設定頁同一套動作、同一份狀態；手機上不給動的那幾個不接。"""
+    """手機 App 的設定頁（app_pages.Pages）：和網頁設定頁同一套動作、同一份狀態。"""
     import settings_doc  # noqa: PLC0415
     import xl_diary  # noqa: PLC0415
 
@@ -2906,9 +2906,9 @@ def app_panel(app, db):
                "voice_engine": VOICE.get("engine"), "tunneled": False, "panel_tunnel": panel_tunnel.state(), "http": getattr(webui, "http", None)}
         return webui, {**panel_hooks(db, webui, dsh), "status": lambda sender: line_control_status.collect(db, webui, sender, src)}
 
-    async def state():
+    async def state(reveal):
         webui, use = hooks()
-        return await line_web_panel.state(db, webui, owner(), use, False)
+        return await line_web_panel.state(db, webui, owner(), use, reveal)
 
     async def status():
         return await hooks()[1]["status"](owner())

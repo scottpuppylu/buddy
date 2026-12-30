@@ -98,11 +98,8 @@ class Pages:
         html, version = await asyncio.to_thread(built, want["name"])
         return {"version": version, **({} if want["have"] == version else {"html": html})}
 
-    async def _state(self):
-        return await self.hooks["state"]()
-
     async def panel_state(self, _want):
-        return {"data": await self._state()}
+        return {"data": await self.hooks["state"]()}
 
     async def panel_status(self, _want):
         return {"data": await self.hooks["status"]()}
@@ -118,7 +115,7 @@ class Pages:
         except (ValueError, TypeError):
             return fail("bad_request")
         try:
-            state = await self._state()
+            state = await self.hooks["state"]()
         except Exception:  # noqa: BLE001 - 已經做好了，只是重讀失敗：不能說成沒做，他會再按一次
             state = None
         return {"data": {"state": state, "preview" if op == "morning_now" else "notice": said}}

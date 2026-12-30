@@ -26,8 +26,8 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 16px 0}
 .top{display:flex;align-items:center;gap:10px;max-width:980px;margin:0 auto}
 .top h1{font-size:var(--fs-title);margin:0;flex:1}
 .top .when{font-size:var(--fs-meta);color:var(--ink-sub)}
-nav{display:flex;gap:6px;overflow-x:auto;max-width:980px;margin:10px auto 0;padding-bottom:10px;scrollbar-width:none}
-nav::-webkit-scrollbar{display:none}
+nav{display:flex;flex-wrap:wrap;gap:6px;max-width:980px;margin:10px auto 0;padding-bottom:10px}
+@media(max-width:640px){header{position:static}}
 nav button{flex:none;border:0;background:var(--surface-2);color:var(--ink);padding:8px 14px;min-height:var(--hit);border-radius:var(--r-full);font:inherit;font-size:var(--fs-label);cursor:pointer}
 nav button.on{background:var(--brand);color:var(--on-brand)}
 main{max-width:980px;margin:0 auto;padding:4px 16px 60px}
@@ -287,7 +287,8 @@ function curOf(op){const I=S.inner||{},O=S.ownlife||{},X=S.xllife||{},A=S.spend|
  if(op.startsWith("style_"))return (I.style||{})[op.slice(6)];
  if(op=="ownlife_on"){const s=(O.switches||[]).find(x=>x[0]=="on");return s?s[2]:null}
  if(op.startsWith("ownlife_")){const c=(O.choices||[]).find(x=>x[0]==op.slice(8));return c?c[2]:null}
- if(op.startsWith("spend_cap_")){const a=(A.accounts||[]).find(x=>x.key==op.slice(10));return a?a.cap:null}
+ if(op.startsWith("spend_cap_")){const a=(A.accounts||[]).find(x=>(x.caps||[]).some(c=>"spend_"+c[0]==op));return a?(a.caps.find(c=>"spend_"+c[0]==op)[4]):null}
+ if(op=="spend_warn_claude_sonnet"){const a=(A.accounts||[]).find(x=>x.key=="claude");return a&&a.caps?a.caps[2][4]:null}
  if(op=="spend_warn")return A.warn;
  if(op=="brain_model")return (S.brain||{}).model;
  if(op in X)return X[op];
@@ -344,7 +345,7 @@ function drawScenes(){const I=S.inner||{},Y=I.style||{},O=S.ownlife,X=S.xllife,A
   I.history_modes?l1("style_history_mode",Y.history_mode,docName("style_history_mode"),seg(I.history_modes.map(([k,l])=>[k,HIST_S[k]||l]),Y.history_mode,"style_history_mode"),nm(I.history_modes,Y.history_mode)):null,
   (I.style_labels||{}).certainty?l1("style_certainty",Y.certainty,docName("style_certainty"),swOnOff(Y.certainty,"style_certainty"),"記不清的會標「大概記得」",true):null]));
  if(A&&A.accounts)out.push(scene("spend",(A.month?A.month+"・":"")+A.accounts.map(a=>a.label+" "+a.pct+"%").join("・")+(A.stopped?"・⚠ 到上限，先停了":""),[
-  A.accounts.map(a=>{const op="spend_cap_"+a.key,c=Number(a.cap)||0,lo=Number(a.cap_lo)||0,hi=Number(a.cap_hi)||1000,pct=Math.max(0,Math.min(100,Number(a.pct)||0));
+  A.accounts.map(a=>{const op="spend_cap_"+(a.cap_key||a.key),c=Number(a.cap)||0,lo=Number(a.cap_lo)||0,hi=Number(a.cap_hi)||1000,pct=Math.max(0,Math.min(100,Number(a.pct)||0));
    const prev=c<=lo?null:Math.max(lo,c-(c>50?10:1)),next=c>=hi?null:Math.min(hi,c+(c>=50?10:1));
    return l1(op,a.cap,a.label+"：這個月 US$"+Number(a.usd).toFixed(2)+"／"+(c?"US$"+c:"不設上限")+"（"+a.pct+"%）",[
     h("progress",{class:"pmeter",max:"100",value:String(pct),"aria-label":a.label+" 已用 "+a.pct+"%"}),
@@ -892,9 +893,9 @@ function drawSpend(P){const f=n=>"US$"+Number(n).toFixed(2);
   P.stopped?[hint("已擋下："+P.stopped_work.join("、")+"（不換便宜模型）；聊天和主動訊息也先停。"),
    addRow(btn("這個月先放行",e=>act("spend_release","all",e.currentTarget,{ask:"這個月先放行？聊天和背景工作會恢復，花費可能超過上限（下個月自動回到上限）。"}),"small"))]:null,
   P.accounts.map(a=>[stat(a.label,f(a.usd)+"／"+(a.cap?f(a.cap):"不設")+"（"+a.pct+"%）",a.pct,a.calls+" 次"+(a.long_calls?"・長輸入 "+a.long_calls+" 次":"")+(a.eval_calls?"・評測另計 "+f(a.eval_usd)+"（"+a.eval_calls+" 次，不算上限）":"")
-    +(a.released?"・這個月已放行":a.stopped?"・⚠ 到上限，先停了":a.warned?"・⚠ 已提醒過 80%":"")),
+    +(a.released?"・這個月已放行":a.stopped?"・⚠ 到上限，先停了":a.warned?"・⚠ 已提醒過":"")),
    a.purposes.length?more("sp_p_"+a.key,a.label+" 用途（"+a.purposes.length+" 項）",stats(a.purposes.map(([l,c,u])=>[l,u,f(u)+"・"+c+" 次"]))):null,
-   lbl(a.cap_label,a.cap_lo+"～"+a.cap_hi+"，0＝不設上限"),addRow(inp("sp_cap_"+a.key,String(a.cap)),save("spend_cap_"+a.key,"sp_cap_"+a.key))]),
+   a.caps.map(([k,l,lo,hi,v])=>[lbl(l+(k=="cap_"+a.cap_key&&a.caps.length>1?"・現在看這個":""),lo+"～"+hi+"，0＝不設"),addRow(inp("sp_"+k,String(v)),save("spend_"+k,"sp_"+k))])]),
   P.other.length?more("sp_other","未分類（不算上限，"+P.other.length+" 個模型）",P.other.map(([m,c,t])=>item(null,m,c+" 次・"+tok(t)+" tokens",
    btn("算 Claude",e=>act("spend_model",{model:m,account:"claude"},e.currentTarget),"small ghost"),
    btn("算 DeepSeek",e=>act("spend_model",{model:m,account:"deepseek"},e.currentTarget),"small ghost")))):null,
@@ -903,7 +904,7 @@ function drawSpend(P){const f=n=>"US$"+Number(n).toFixed(2);
   more("sp_prices","價目表（美元／每百萬 tokens）",[hint("格式："+P.price_labels.join("、")+"，空白隔開。單次輸入（含快取）超過門檻，整次呼叫乘上倍率。改完馬上重算。"),
    ...P.prices.map(([k,n,...v],i)=>[lbl(n),addRow(inp("sp_pr_"+i,v.join(" ")),save("spend_price_"+k,"sp_pr_"+i),
     btn("預設",e=>act("spend_price_"+k,"default",e.currentTarget,{ask:"改回預設價錢？"}),"small ghost"))])]),
-  note("sp_note","上限怎麼算","評測照記、不算上限。到 80% 提醒一次；到 100% 就先不做：聊天、主動訊息和背景工作都停，她會跟你說到上限了；按「這個月先放行」或調高上限就繼續，換月自動恢復。")])}
+  note("sp_note","上限怎麼算","評測照記、不算上限。快到上限時提醒一次；到上限就先不做：聊天、主動訊息和背景工作都停，她會跟你說到上限了；按「這個月先放行」或調高上限就繼續，換月自動恢復。")])}
 /* 心跳現況（模式；不是心跳要寫清楚、今天各通道送了幾則、下一輪大約幾點、最近幾輪） */
 function drawHeart(H){const cut=x=>x.length>60?x.slice(0,60)+"…":x;
  return [lbl("💬 主動找你（心跳）","和「📨 她主動找你」那張卡是同一個設定"),seg(H.hb_modes,H.hb_mode,"reachout"),

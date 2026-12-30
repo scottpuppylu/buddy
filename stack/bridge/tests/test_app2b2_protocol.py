@@ -105,6 +105,8 @@ class PanelTests(Case):
     async def test_everything_can_be_changed(self):
         phone = await self.phone()
         state = await self.ask(phone, "panel_state")
+        self.assertNotIn("locks", state)
+        self.assertEqual((await self.act(phone, "no_such_thing", "on"))["why"], "not_found")
         self.assertEqual(self.brain.pages.done, [])
         for op, value in (("dlv_chat_split", "off"), ("dlv_proactive_daily", 2), ("backup_now", None), ("memory_invalid", 3),
                           ("spend_cap_claude", "30"), ("pet_s_titles", "on"), ("work", "on"), ("work", "off")):

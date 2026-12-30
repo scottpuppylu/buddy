@@ -24,7 +24,7 @@ SCENES = (
     ("mem", "🧠", "她記多少", "記多少、帶多少", "mem", "style_core_mode",
      ("style_core_mode", "style_core_total", "style_history_mode", "style_certainty"), None),
     ("spend", "💰", "花多少錢", "花多少錢", "sys", "spend_warn",
-     ("spend_cap_claude", "spend_cap_deepseek", "spend_warn"), None),
+     ("spend_cap_claude", "spend_cap_claude_sonnet", "spend_warn_claude_sonnet", "spend_cap_deepseek", "spend_warn"), None),
     ("life", "🌱", "她自己的生活", "她自己的生活", "sys", "ownlife_on",
      ("ownlife_on", "life_on"), None),
 )

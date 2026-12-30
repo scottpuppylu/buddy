@@ -217,6 +217,8 @@ def live(state):
     # 花費
     for acct, (label, default, lo, hi) in line_spend.CAPS.items():
         out["spend_cap_" + acct] = (label, plain(default), span(lo, hi))
+    for name, (label, default, lo, hi) in (("spend_cap_claude_sonnet", line_spend.SONNET_CAP), ("spend_warn_claude_sonnet", line_spend.SONNET_WARN)):
+        out[name] = (label, plain(default), span(lo, hi))
     out["spend_warn"] = (line_spend.SWITCH_LABELS["warn"], switch(state["spend"]["warn"]), choices((ON, OFF)))
     out["cost_rate"] = (None, plain(state["status"]["spend"]["rate"]), "數字（0＝只顯示美元）")
     # 早報、提醒、語音、模型、工作模式、系統

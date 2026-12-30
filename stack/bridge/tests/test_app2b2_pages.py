@@ -1,6 +1,6 @@
 """手機 App 裡的設定頁和小日記（app_pages）。
 
-關 App 自己的開關前會先問一句。"""
+用 node 把 App 版頁面真的畫出來：分頁和電腦上一樣，每一個控制項都按得動；關 App 自己的開關前會先問一句。"""
 import asyncio
 import json
 import re
@@ -68,8 +68,8 @@ class Drawn(unittest.TestCase):
     def test_every_tab_draws(self):
         self.assertEqual(self.errors, [])
         for one in self.out:
-            self.assertEqual(set(one["tabs"]), {"home", "chat", "mem", "pet", "voice", "remind", "sys"})
-            self.assertGreater(min(one["tabs"].values()), 50)
+            self.assertEqual(set(one["tabs"]), set(re.findall(r'\["(\w+)","[^"]+"\]', line_control_page.PAGE.split("const PAGES=")[1].split("];")[0])))
+            self.assertGreater(sorted(one["tabs"].values())[1], 50)   # 預設收著的那一頁（有的話）本來就短
             self.assertFalse(any("讀不到，稍後再試" in word for word in one["words"]))
 
     def test_everything_can_be_pressed(self):

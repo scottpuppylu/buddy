@@ -44,6 +44,7 @@ jobs:
         env:
           GUARD_EVENTS_LOG: "off"
           PYTHONDONTWRITEBYTECODE: "1"
+          TZ: CST-8   # reminders and dates are in Taiwan time (UTC+8), and so are the tests
         run: |
           $python = "$env:GITHUB_WORKSPACE\runtime\phone\.venv\Scripts\python.exe"
           $env:DB_PATH = "$env:RUNNER_TEMP\bridge.sqlite3"
