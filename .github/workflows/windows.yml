@@ -1,4 +1,5 @@
 # Installs a fresh copy on a clean Windows machine and runs every test that needs no key.
+# Four machines share the test files; each one installs its own copy.
 # No secrets, read-only access. Actions are pinned to a commit; the comment is the release it belongs to.
 name: windows
 on:
@@ -15,6 +16,10 @@ jobs:
   install-and-test:
     runs-on: windows-2025
     timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4]
     defaults:
       run:
         shell: powershell
@@ -51,8 +56,10 @@ jobs:
           $env:LINE_MEMORY_BACKUPS = "$env:RUNNER_TEMP\backups"
           $env:LINE_BACKUP_MIRROR = "$env:RUNNER_TEMP\mirror"
           $bad = @()
-          foreach ($file in Get-ChildItem tests\test_*.py) {
-            $name = $file.BaseName
+          $names = @(Get-ChildItem tests\test_*.py | ForEach-Object { $_.BaseName } | Sort-Object)
+          if ($names.Count -lt 4) { Write-Host 'No tests found.'; exit 1 }
+          for ($i = ${{ matrix.part }} - 1; $i -lt $names.Count; $i += 4) {
+            $name = $names[$i]
             Write-Host "::group::$name"
             cmd /c "`"$python`" -X utf8 -m unittest tests.$name 2>&1"
             $code = $LASTEXITCODE

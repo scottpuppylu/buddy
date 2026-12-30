@@ -1,7 +1,7 @@
 name: buddy_app
 description: "電腦上那個夥伴的手機 App"
 publish_to: 'none'
-version: 0.7.5+16
+version: 0.7.6+17
 
 environment:
   sdk: ^3.13.5
