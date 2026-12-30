@@ -45,7 +45,7 @@ class Pet:
         self.file = runtime_file(home)
         self.timeout = timeout
         self.info = None  # {"port", "token", "pid"}
-        self.checked = 0.0
+        self.checked = float("-inf")  # 還沒看過（monotonic 從開機算起，不能寫 0）
         self.status = {"reachable": False, "version": None}
         self.calls = self.fails = 0  # log 只記次數
 

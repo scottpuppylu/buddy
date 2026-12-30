@@ -17,10 +17,12 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import line_context as LC  # noqa: E402
+import line_desk_hotkey  # noqa: E402
 import line_memory_backup as B  # noqa: E402
 import line_memory_live  # noqa: E402
 import line_memview  # noqa: E402
 import line_nightly as N  # noqa: E402
+import line_pet  # noqa: E402
 import xl_base  # noqa: E402
 
 NOW = int(time.mktime((2026, 12, 18, 5, 0, 0, 0, 0, -1)))
@@ -145,6 +147,26 @@ class Sync(Base):
             self.assertTrue(asyncio.run(go()))
         self.assertIsNotNone(ctx._units)
         self.assertEqual(dict(host.skips), {})
+
+    def test_nothing_counts_as_just_done_right_after_the_computer_starts(self):
+        """monotonic 從開機算起：開機才 5 秒，沒做過的事不能當成剛做過。"""
+        booted = mock.Mock(wraps=time, monotonic=lambda: 5.0)
+        ctx, host = self.open()
+
+        async def go():
+            ctx.start_sync(host)
+            await ctx._sync_task
+        with mock.patch.object(LC, "time", booted):
+            asyncio.run(go())
+        self.assertIsNotNone(ctx._units)
+        key = line_desk_hotkey.Hotkey(lambda: None)
+        with mock.patch.object(line_desk_hotkey, "time", booted), mock.patch.object(key, "_fail") as why:
+            self.assertFalse(key.set("這不是快捷鍵"))
+        why.assert_called_once()
+        pet = line_pet.Pet(home=self.dir)
+        with mock.patch.object(line_pet, "time", booted), mock.patch.object(pet, "_read_file", return_value=None) as read:
+            self.assertFalse(pet.check())
+        read.assert_called_once()
 
 
 class Backup(Base):

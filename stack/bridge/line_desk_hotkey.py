@@ -63,7 +63,7 @@ class Hotkey:
         self.thread_id = None
         self.ready = threading.Event()
         self.errors = {}
-        self.tried = 0.0
+        self.tried = float("-inf")  # 還沒試過（monotonic 從開機算起，不能寫 0）
 
     def set(self, text):
         parsed = parse(text)

@@ -638,7 +638,7 @@ class LineContext:
                     self.db.execute("ALTER TABLE usage ADD COLUMN steps TEXT NOT NULL DEFAULT ''")
         except sqlite3.Error as exc:
             LOG.warning("usage purpose column skipped (%s)", type(exc).__name__)
-        self._synced_at = 0.0
+        self._synced_at = float("-inf")  # 還沒做過。monotonic 從開機算起，寫 0 的話剛開機會以為剛做過
         self._nightly_busy = False
         self._sync_task = None
         self._units = None  # [(ids, ts, user_text, reply_text)]
