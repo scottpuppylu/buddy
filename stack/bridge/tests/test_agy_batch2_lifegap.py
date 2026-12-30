@@ -77,12 +77,12 @@ class XlHostUsageSinkAndCapTests(unittest.TestCase):
         self.assertEqual((spend["deepseek"]["calls"], spend["deepseek"]["tokens"]), (1, 100))
 
     def test_dsh_task_brain_enforces_cap_without_http(self):
-        # 塞入遠超預設 $80 Claude 上限的用量
+        # 塞入遠超用 Sonnet 的月份上限（$180）的用量
         now = time.time()
         with self.sink.db:
             self.sink.db.execute(
                 "INSERT INTO usage (ts, model, prompt, cached, completion, purpose, cached_known, cache_write, task) "
-                "VALUES (?, 'claude-sonnet-5-5', 50000000, 0, 1000000, 'chat', 1, 0, '')",
+                "VALUES (?, 'claude-sonnet-5-5', 500000000, 0, 1000000, 'chat', 1, 0, '')",
                 (int(now),),
             )
         calls = []

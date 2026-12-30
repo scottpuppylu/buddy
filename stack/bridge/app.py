@@ -2906,9 +2906,9 @@ def app_panel(app, db):
                "voice_engine": VOICE.get("engine"), "tunneled": False, "panel_tunnel": panel_tunnel.state(), "http": getattr(webui, "http", None)}
         return webui, {**panel_hooks(db, webui, dsh), "status": lambda sender: line_control_status.collect(db, webui, sender, src)}
 
-    async def state(reveal):
+    async def state():
         webui, use = hooks()
-        return await line_web_panel.state(db, webui, owner(), use, reveal)
+        return await line_web_panel.state(db, webui, owner(), use)
 
     async def status():
         return await hooks()[1]["status"](owner())
