@@ -1,0 +1,12 @@
+[package]
+name = "mcpio"
+description = "MCP over stdio: one JSON-RPC message per line"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+pytext.workspace = true
+serde_json.workspace = true

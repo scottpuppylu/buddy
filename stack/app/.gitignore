@@ -1,0 +1,59 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# The .vscode folder contains launch configuration and tasks you configure in
+# VS Code which you may wish to be included in version control, so this line
+# is commented out by default.
+#.vscode/
+
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+/coverage/
+
+# Symbolication related
+app.*.symbols
+
+# Obfuscation related
+app.*.map.json
+
+# Android Studio will place build artifacts here
+/android/app/debug
+/android/app/profile
+/android/app/release
+
+# Widget Preview related
+.widget_preview/
+
+# 角色圖的授權不允許重新發布（assets/characters/README.txt），由 build_release.ps1 從 runtime\app1\characters 複製
+/assets/characters/*/*.png
+
+# TA的 Live2D 角色包、Cubism Core 和 Framework（assets/companion/pack/README.txt），由 build_release.ps1 從 runtime\app1\companion\pack 複製
+/assets/companion/pack/*
+!/assets/companion/pack/README.txt
+
+# 像素小寵物的圖（assets/pets/whale-girl/README.txt），由 build_release.ps1 從 runtime\app1\pets 複製
+/assets/pets/*/*
+!/assets/pets/*/README.txt

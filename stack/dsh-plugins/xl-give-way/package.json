@@ -1,0 +1,19 @@
+{
+  "name": "xl-give-way",
+  "version": "0.2.1",
+  "private": true,
+  "description": "he sends a message while she is in the middle of something, so she stops at a clean point and answers him first. dsh_service writes the switch files; this plugin only stops the turn, and adds one line to the notice she gets when he stopped a helper himself.",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js"
+  ],
+  "keywords": [
+    "dsh-plugin"
+  ],
+  "license": "AGPL-3.0-only"
+}

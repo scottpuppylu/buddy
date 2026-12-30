@@ -1,0 +1,20 @@
+[package]
+name = "ghread"
+description = "Read-only MCP tools: public GitHub repos and the local git history"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+guardlog.workspace = true
+mcpio.workspace = true
+pytext.workspace = true
+regex.workspace = true
+serde_json.workspace = true
+ureq.workspace = true
+wait-timeout.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

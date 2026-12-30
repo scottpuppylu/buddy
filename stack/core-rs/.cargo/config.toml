@@ -1,0 +1,8 @@
+# JSON nested as deep as Python takes it needs more than half of the usual 1 MB stack, and running out ends the program.
+# This only reserves addresses, not memory.
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-Clink-arg=/STACK:16777216"]
+
+# the same for the threads that cargo test runs
+[env]
+RUST_MIN_STACK = "16777216"

@@ -1,0 +1,56 @@
+name: buddy_app
+description: "電腦上那個夥伴的手機 App"
+publish_to: 'none'
+version: 0.7.5+16
+
+environment:
+  sdk: ^3.13.5
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  # 掃配對 QR 碼，BSD-3。DSH Go 用同一個。
+  mobile_scanner: ^7.5.1
+  # 訊息裡的網址可以點，MIT。
+  flutter_linkify: ^6.0.0
+  # 用瀏覽器開網址，Flutter 官方，BSD-3。
+  url_launcher: ^6.3.3
+  # 訊息排版（Markdown、程式碼上色），BSD-3／MIT。DSH Go 用同樣兩個。
+  gpt_markdown: ^1.4.0
+  re_highlight: ^0.0.3
+  # App 裡的網頁外殼，Flutter 官方，BSD-3。
+  webview_flutter: ^4.14.1
+  webview_flutter_android: ^4.14.1
+  # 選照片、拍照，Flutter 官方，BSD-3；選檔案，MIT。DSH Go 用同樣兩個。
+  image_picker: ^1.2.4
+  file_picker: ^13.1.0
+  android_file_picker: ^2.4.1
+  # 播TA的語音（來電、拔耳機會自己停），MIT。
+  just_audio: ^0.10.6
+  audio_session: ^0.2.4
+  # just_audio 帶進來的；2.3 起改用 jni，要另外裝 CMake 編原生碼，這裡用不到。
+  path_provider_android: '>=2.2.15 <2.3.0'
+  # 同意前先解鎖手機（指紋、臉、螢幕鎖），Flutter 官方，包 androidx.biometric，BSD-3。
+  local_auth: ^3.0.0
+  local_auth_android: ^2.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/characters/whale-girl/
+    - assets/companion/
+    - assets/island/
+    - assets/companion/pack/
+    - assets/licenses/
+    - assets/pets/whale-girl/
+  fonts:
+    - family: DshIcons
+      fonts:
+        - asset: assets/fonts/DshIcons.ttf

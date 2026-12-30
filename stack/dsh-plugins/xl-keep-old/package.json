@@ -1,0 +1,19 @@
+{
+  "name": "xl-keep-old",
+  "version": "0.1.0",
+  "private": true,
+  "description": "before she writes in her own work folder with the built-in tools, the program keeps the old files first. It never blocks a tool; if a copy could not be made, the same step tells her which file and why.",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js"
+  ],
+  "keywords": [
+    "dsh-plugin"
+  ],
+  "license": "AGPL-3.0-only"
+}

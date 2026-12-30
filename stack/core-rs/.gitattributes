@@ -1,0 +1,3 @@
+# Test data is compared byte for byte, and git fast-import streams break when line ends change.
+crates/*/tests/**/*.json -text
+*.fi binary

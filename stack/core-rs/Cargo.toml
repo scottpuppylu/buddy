@@ -1,0 +1,38 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.101"
+license = "AGPL-3.0-only"
+publish = false
+
+[workspace.dependencies]
+pytext = { path = "crates/pytext" }
+mcpio = { path = "crates/mcpio" }
+guardlog = { path = "crates/guardlog" }
+serde = { version = "=1.0.230", features = ["derive"] }
+serde_json = { version = "=1.0.157", features = ["preserve_order", "arbitrary_precision", "unbounded_depth"] }
+# without the "perf" engines: these patterns are tiny and the engines cost memory
+regex = { version = "=1.13.2", default-features = false, features = ["std", "unicode-perl"] }
+# native-tls-no-default is marked unstable by ureq, so the version is pinned exactly. On Windows it uses the system TLS
+# (SChannel) and the Windows certificate store; native-tls itself comes in through ureq (0.2.18 in Cargo.lock).
+ureq = { version = "=3.6.1", default-features = false, features = ["native-tls-no-default"] }
+base64 = "=0.23.1"
+percent-encoding = "=2.3.2"
+wait-timeout = "=0.2.1"
+chrono = { version = "=0.4.46", default-features = false, features = ["clock"] }
+tempfile = "=3.27.0"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+panic = "unwind" # an internal error answers -32603, it never ends the process
+
+# compare.py --mutants rebuilds the program once per deliberate mistake
+[profile.mutant]
+inherits = "dev"
+debug = false

@@ -1,0 +1,23 @@
+# -*- coding: utf-8 -*-
+# 引擎環境（runtime\dsh-line\.venv）要的套件，由 setup.ps1 安裝。
+# 版本和雜湊都釘死：下載到的檔不一樣就不裝。只給 Windows 64 位元、Python 3.11。
+# 要換版本：先在自己的環境換好、測過，再用 `python -m pip install --dry-run --ignore-installed --no-deps --report - 名字==版本`
+# 看它會抓哪個檔和 sha256，兩個一起改。「# import 名字：用途」這行測試會讀（stack/bridge/tests/test_setup_files.py），不要拿掉。
+
+# ---------- 直接用到的 ----------
+# import deepseek_harness：開引擎、跟引擎講話（stack/bridge/dsh_service.py）
+deepseek-harness-sdk==0.2.2rc2 --hash=sha256:ad14f1b1fccb29f7d97e5a7e0ee9dbb96d8af11292308bba66bf19a623d31899
+# import deepseek_harness_runtime：引擎本體（stack/bridge/build_info.py 也會問它在哪）
+deepseek-harness-runtime-bin==0.2.2rc2 --hash=sha256:a791af95a97be205a73354c6819e95b5fe2ff40a57ef8a78d53c188ee33e9aea
+
+# ---------- 上面那些自己要用的（# 後面是誰要的）----------
+# 給 pydantic
+annotated-types==0.8.0 --hash=sha256:f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0
+# 給 deepseek-harness-sdk
+pydantic==2.14.3 --hash=sha256:3f7b347782ab7e4cf4c798496ae3a82787d9f21ec12676a9c564355eeef8daa8
+# 給 pydantic
+pydantic_core==2.50.4 --hash=sha256:15bece43a02ad543c621c8305e67dedb5f27d378c5ba741e5a2c36523f8ef37f
+# 給 pydantic、pydantic-core、typing-inspection
+typing_extensions==4.16.0 --hash=sha256:481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8
+# 給 pydantic
+typing-inspection==0.4.5 --hash=sha256:bc210535442b39e1bf2805e0c7a17dfd6a4ace760c84c7f7d16245d23a6b1c39

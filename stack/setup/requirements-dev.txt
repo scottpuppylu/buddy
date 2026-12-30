@@ -1,0 +1,27 @@
+# -*- coding: utf-8 -*-
+# 跑測試用，平常使用不必裝；裝進主環境。setup.ps1 不會裝這份。
+#   runtime\phone\.venv\Scripts\python.exe -m pip install --require-hashes -r stack\setup\requirements-dev.txt
+# 版本和雜湊都釘死：下載到的檔不一樣就不裝。只給 Windows 64 位元、Python 3.11。
+# 要換版本：先在自己的環境換好、測過，再用 `python -m pip install --dry-run --ignore-installed --no-deps --report - 名字==版本`
+# 看它會抓哪個檔和 sha256，兩個一起改。「# import 名字：用途」這行測試會讀（stack/bridge/tests/test_setup_files.py），不要拿掉。
+-r requirements.txt
+
+# ---------- 直接用到的 ----------
+# import pytest：整套測試一次跑完；單支用 python -m unittest 就好
+pytest==9.2.0 --hash=sha256:07acdcf88ec174f907dc01af70bf52d49b014bbab03faeeade31c96b18c2e588
+# import xdist：幾支測試同時跑
+pytest-xdist==3.9.0 --hash=sha256:e382b84c0dbd00d6183b03ca2e10a1f39778e0fadc9f36a50096417bbb577186
+
+# ---------- 上面那些自己要用的（# 後面是誰要的）----------
+# 給 pytest
+colorama==0.4.6 --hash=sha256:4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6
+# 給 pytest-xdist
+execnet==2.1.2 --hash=sha256:67fba928dd5a544b783f6056f449e5e3931a5c378b128bc18501f7ea79e296ec
+# 給 pytest
+iniconfig==2.3.1 --hash=sha256:9121e2c1fdb355232495be3194c8dfe87ccc2d5dee45947b78e68f499790d7a7
+# 給 pytest
+packaging==26.4 --hash=sha256:81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2
+# 給 pytest、pytest-xdist
+pluggy==1.7.0 --hash=sha256:7dd7b0d8832ba3cb632c306926ded123429211b83641b35dc5c41ad2d34f9bec
+# 給 pytest
+Pygments==2.21.0 --hash=sha256:2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9

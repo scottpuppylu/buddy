@@ -1,0 +1,800 @@
+{
+"exported": "2026-11-16",
+"source": "TDX /v2/Rail/THSR/ODFare",
+"note": "TicketType 1 單程；FareClass 1 成人、9 優待；CabinClass 1 標準、2 商務、3 自由座",
+"src_updated": "2024-06-07T20:05:43+08:00",
+"pairs": {
+"0990-1000": {
+"standard": 40,
+"business": 260,
+"free": 35,
+"concession": 20
+},
+"0990-1010": {
+"standard": 70,
+"business": 310,
+"free": 65,
+"concession": 35
+},
+"0990-1020": {
+"standard": 200,
+"business": 500,
+"free": 190,
+"concession": 100
+},
+"0990-1030": {
+"standard": 330,
+"business": 700,
+"free": 320,
+"concession": 165
+},
+"0990-1035": {
+"standard": 480,
+"business": 920,
+"free": 465,
+"concession": 240
+},
+"0990-1040": {
+"standard": 750,
+"business": 1330,
+"free": 725,
+"concession": 375
+},
+"0990-1043": {
+"standard": 870,
+"business": 1510,
+"free": 840,
+"concession": 435
+},
+"0990-1047": {
+"standard": 970,
+"business": 1660,
+"free": 940,
+"concession": 485
+},
+"0990-1050": {
+"standard": 1120,
+"business": 1880,
+"free": 1085,
+"concession": 560
+},
+"0990-1060": {
+"standard": 1390,
+"business": 2290,
+"free": 1345,
+"concession": 695
+},
+"0990-1070": {
+"standard": 1530,
+"business": 2500,
+"free": 1480,
+"concession": 765
+},
+"1000-0990": {
+"standard": 40,
+"business": 260,
+"free": 35,
+"concession": 20
+},
+"1000-1010": {
+"standard": 40,
+"business": 260,
+"free": 35,
+"concession": 20
+},
+"1000-1020": {
+"standard": 160,
+"business": 440,
+"free": 155,
+"concession": 80
+},
+"1000-1030": {
+"standard": 290,
+"business": 640,
+"free": 280,
+"concession": 145
+},
+"1000-1035": {
+"standard": 430,
+"business": 850,
+"free": 415,
+"concession": 215
+},
+"1000-1040": {
+"standard": 700,
+"business": 1250,
+"free": 675,
+"concession": 350
+},
+"1000-1043": {
+"standard": 820,
+"business": 1430,
+"free": 795,
+"concession": 410
+},
+"1000-1047": {
+"standard": 930,
+"business": 1600,
+"free": 900,
+"concession": 465
+},
+"1000-1050": {
+"standard": 1080,
+"business": 1820,
+"free": 1045,
+"concession": 540
+},
+"1000-1060": {
+"standard": 1350,
+"business": 2230,
+"free": 1305,
+"concession": 675
+},
+"1000-1070": {
+"standard": 1490,
+"business": 2440,
+"free": 1445,
+"concession": 745
+},
+"1010-0990": {
+"standard": 70,
+"business": 310,
+"free": 65,
+"concession": 35
+},
+"1010-1000": {
+"standard": 40,
+"business": 260,
+"free": 35,
+"concession": 20
+},
+"1010-1020": {
+"standard": 130,
+"business": 400,
+"free": 125,
+"concession": 65
+},
+"1010-1030": {
+"standard": 260,
+"business": 590,
+"free": 250,
+"concession": 130
+},
+"1010-1035": {
+"standard": 400,
+"business": 800,
+"free": 385,
+"concession": 200
+},
+"1010-1040": {
+"standard": 670,
+"business": 1210,
+"free": 645,
+"concession": 335
+},
+"1010-1043": {
+"standard": 790,
+"business": 1390,
+"free": 765,
+"concession": 395
+},
+"1010-1047": {
+"standard": 900,
+"business": 1550,
+"free": 870,
+"concession": 450
+},
+"1010-1050": {
+"standard": 1050,
+"business": 1780,
+"free": 1015,
+"concession": 525
+},
+"1010-1060": {
+"standard": 1320,
+"business": 2180,
+"free": 1280,
+"concession": 660
+},
+"1010-1070": {
+"standard": 1460,
+"business": 2390,
+"free": 1415,
+"concession": 730
+},
+"1020-0990": {
+"standard": 200,
+"business": 500,
+"free": 190,
+"concession": 100
+},
+"1020-1000": {
+"standard": 160,
+"business": 440,
+"free": 155,
+"concession": 80
+},
+"1020-1010": {
+"standard": 130,
+"business": 400,
+"free": 125,
+"concession": 65
+},
+"1020-1030": {
+"standard": 130,
+"business": 400,
+"free": 125,
+"concession": 65
+},
+"1020-1035": {
+"standard": 280,
+"business": 620,
+"free": 270,
+"concession": 140
+},
+"1020-1040": {
+"standard": 540,
+"business": 1010,
+"free": 520,
+"concession": 270
+},
+"1020-1043": {
+"standard": 670,
+"business": 1210,
+"free": 645,
+"concession": 335
+},
+"1020-1047": {
+"standard": 780,
+"business": 1370,
+"free": 755,
+"concession": 390
+},
+"1020-1050": {
+"standard": 920,
+"business": 1580,
+"free": 890,
+"concession": 460
+},
+"1020-1060": {
+"standard": 1190,
+"business": 1990,
+"free": 1150,
+"concession": 595
+},
+"1020-1070": {
+"standard": 1330,
+"business": 2200,
+"free": 1290,
+"concession": 665
+},
+"1030-0990": {
+"standard": 330,
+"business": 700,
+"free": 320,
+"concession": 165
+},
+"1030-1000": {
+"standard": 290,
+"business": 640,
+"free": 280,
+"concession": 145
+},
+"1030-1010": {
+"standard": 260,
+"business": 590,
+"free": 250,
+"concession": 130
+},
+"1030-1020": {
+"standard": 130,
+"business": 400,
+"free": 125,
+"concession": 65
+},
+"1030-1035": {
+"standard": 140,
+"business": 410,
+"free": 135,
+"concession": 70
+},
+"1030-1040": {
+"standard": 410,
+"business": 820,
+"free": 395,
+"concession": 205
+},
+"1030-1043": {
+"standard": 540,
+"business": 1010,
+"free": 520,
+"concession": 270
+},
+"1030-1047": {
+"standard": 640,
+"business": 1160,
+"free": 620,
+"concession": 320
+},
+"1030-1050": {
+"standard": 790,
+"business": 1390,
+"free": 765,
+"concession": 395
+},
+"1030-1060": {
+"standard": 1060,
+"business": 1790,
+"free": 1025,
+"concession": 530
+},
+"1030-1070": {
+"standard": 1200,
+"business": 2000,
+"free": 1160,
+"concession": 600
+},
+"1035-0990": {
+"standard": 480,
+"business": 920,
+"free": 465,
+"concession": 240
+},
+"1035-1000": {
+"standard": 430,
+"business": 850,
+"free": 415,
+"concession": 215
+},
+"1035-1010": {
+"standard": 400,
+"business": 800,
+"free": 385,
+"concession": 200
+},
+"1035-1020": {
+"standard": 280,
+"business": 620,
+"free": 270,
+"concession": 140
+},
+"1035-1030": {
+"standard": 140,
+"business": 410,
+"free": 135,
+"concession": 70
+},
+"1035-1040": {
+"standard": 270,
+"business": 610,
+"free": 260,
+"concession": 135
+},
+"1035-1043": {
+"standard": 390,
+"business": 790,
+"free": 375,
+"concession": 195
+},
+"1035-1047": {
+"standard": 500,
+"business": 950,
+"free": 485,
+"concession": 250
+},
+"1035-1050": {
+"standard": 640,
+"business": 1160,
+"free": 620,
+"concession": 320
+},
+"1035-1060": {
+"standard": 920,
+"business": 1580,
+"free": 890,
+"concession": 460
+},
+"1035-1070": {
+"standard": 1060,
+"business": 1790,
+"free": 1025,
+"concession": 530
+},
+"1040-0990": {
+"standard": 750,
+"business": 1330,
+"free": 725,
+"concession": 375
+},
+"1040-1000": {
+"standard": 700,
+"business": 1250,
+"free": 675,
+"concession": 350
+},
+"1040-1010": {
+"standard": 670,
+"business": 1210,
+"free": 645,
+"concession": 335
+},
+"1040-1020": {
+"standard": 540,
+"business": 1010,
+"free": 520,
+"concession": 270
+},
+"1040-1030": {
+"standard": 410,
+"business": 820,
+"free": 395,
+"concession": 205
+},
+"1040-1035": {
+"standard": 270,
+"business": 610,
+"free": 260,
+"concession": 135
+},
+"1040-1043": {
+"standard": 130,
+"business": 400,
+"free": 125,
+"concession": 65
+},
+"1040-1047": {
+"standard": 230,
+"business": 550,
+"free": 220,
+"concession": 115
+},
+"1040-1050": {
+"standard": 380,
+"business": 770,
+"free": 365,
+"concession": 190
+},
+"1040-1060": {
+"standard": 650,
+"business": 1180,
+"free": 630,
+"concession": 325
+},
+"1040-1070": {
+"standard": 790,
+"business": 1390,
+"free": 765,
+"concession": 395
+},
+"1043-0990": {
+"standard": 870,
+"business": 1510,
+"free": 840,
+"concession": 435
+},
+"1043-1000": {
+"standard": 820,
+"business": 1430,
+"free": 795,
+"concession": 410
+},
+"1043-1010": {
+"standard": 790,
+"business": 1390,
+"free": 765,
+"concession": 395
+},
+"1043-1020": {
+"standard": 670,
+"business": 1210,
+"free": 645,
+"concession": 335
+},
+"1043-1030": {
+"standard": 540,
+"business": 1010,
+"free": 520,
+"concession": 270
+},
+"1043-1035": {
+"standard": 390,
+"business": 790,
+"free": 375,
+"concession": 195
+},
+"1043-1040": {
+"standard": 130,
+"business": 400,
+"free": 125,
+"concession": 65
+},
+"1043-1047": {
+"standard": 110,
+"business": 370,
+"free": 105,
+"concession": 55
+},
+"1043-1050": {
+"standard": 250,
+"business": 580,
+"free": 240,
+"concession": 125
+},
+"1043-1060": {
+"standard": 530,
+"business": 1000,
+"free": 510,
+"concession": 265
+},
+"1043-1070": {
+"standard": 670,
+"business": 1210,
+"free": 645,
+"concession": 335
+},
+"1047-0990": {
+"standard": 970,
+"business": 1660,
+"free": 940,
+"concession": 485
+},
+"1047-1000": {
+"standard": 930,
+"business": 1600,
+"free": 900,
+"concession": 465
+},
+"1047-1010": {
+"standard": 900,
+"business": 1550,
+"free": 870,
+"concession": 450
+},
+"1047-1020": {
+"standard": 780,
+"business": 1370,
+"free": 755,
+"concession": 390
+},
+"1047-1030": {
+"standard": 640,
+"business": 1160,
+"free": 620,
+"concession": 320
+},
+"1047-1035": {
+"standard": 500,
+"business": 950,
+"free": 485,
+"concession": 250
+},
+"1047-1040": {
+"standard": 230,
+"business": 550,
+"free": 220,
+"concession": 115
+},
+"1047-1043": {
+"standard": 110,
+"business": 370,
+"free": 105,
+"concession": 55
+},
+"1047-1050": {
+"standard": 150,
+"business": 430,
+"free": 145,
+"concession": 75
+},
+"1047-1060": {
+"standard": 420,
+"business": 830,
+"free": 405,
+"concession": 210
+},
+"1047-1070": {
+"standard": 560,
+"business": 1040,
+"free": 540,
+"concession": 280
+},
+"1050-0990": {
+"standard": 1120,
+"business": 1880,
+"free": 1085,
+"concession": 560
+},
+"1050-1000": {
+"standard": 1080,
+"business": 1820,
+"free": 1045,
+"concession": 540
+},
+"1050-1010": {
+"standard": 1050,
+"business": 1780,
+"free": 1015,
+"concession": 525
+},
+"1050-1020": {
+"standard": 920,
+"business": 1580,
+"free": 890,
+"concession": 460
+},
+"1050-1030": {
+"standard": 790,
+"business": 1390,
+"free": 765,
+"concession": 395
+},
+"1050-1035": {
+"standard": 640,
+"business": 1160,
+"free": 620,
+"concession": 320
+},
+"1050-1040": {
+"standard": 380,
+"business": 770,
+"free": 365,
+"concession": 190
+},
+"1050-1043": {
+"standard": 250,
+"business": 580,
+"free": 240,
+"concession": 125
+},
+"1050-1047": {
+"standard": 150,
+"business": 430,
+"free": 145,
+"concession": 75
+},
+"1050-1060": {
+"standard": 280,
+"business": 620,
+"free": 270,
+"concession": 140
+},
+"1050-1070": {
+"standard": 410,
+"business": 820,
+"free": 395,
+"concession": 205
+},
+"1060-0990": {
+"standard": 1390,
+"business": 2290,
+"free": 1345,
+"concession": 695
+},
+"1060-1000": {
+"standard": 1350,
+"business": 2230,
+"free": 1305,
+"concession": 675
+},
+"1060-1010": {
+"standard": 1320,
+"business": 2180,
+"free": 1280,
+"concession": 660
+},
+"1060-1020": {
+"standard": 1190,
+"business": 1990,
+"free": 1150,
+"concession": 595
+},
+"1060-1030": {
+"standard": 1060,
+"business": 1790,
+"free": 1025,
+"concession": 530
+},
+"1060-1035": {
+"standard": 920,
+"business": 1580,
+"free": 890,
+"concession": 460
+},
+"1060-1040": {
+"standard": 650,
+"business": 1180,
+"free": 630,
+"concession": 325
+},
+"1060-1043": {
+"standard": 530,
+"business": 1000,
+"free": 510,
+"concession": 265
+},
+"1060-1047": {
+"standard": 420,
+"business": 830,
+"free": 405,
+"concession": 210
+},
+"1060-1050": {
+"standard": 280,
+"business": 620,
+"free": 270,
+"concession": 140
+},
+"1060-1070": {
+"standard": 140,
+"business": 410,
+"free": 135,
+"concession": 70
+},
+"1070-0990": {
+"standard": 1530,
+"business": 2500,
+"free": 1480,
+"concession": 765
+},
+"1070-1000": {
+"standard": 1490,
+"business": 2440,
+"free": 1445,
+"concession": 745
+},
+"1070-1010": {
+"standard": 1460,
+"business": 2390,
+"free": 1415,
+"concession": 730
+},
+"1070-1020": {
+"standard": 1330,
+"business": 2200,
+"free": 1290,
+"concession": 665
+},
+"1070-1030": {
+"standard": 1200,
+"business": 2000,
+"free": 1160,
+"concession": 600
+},
+"1070-1035": {
+"standard": 1060,
+"business": 1790,
+"free": 1025,
+"concession": 530
+},
+"1070-1040": {
+"standard": 790,
+"business": 1390,
+"free": 765,
+"concession": 395
+},
+"1070-1043": {
+"standard": 670,
+"business": 1210,
+"free": 645,
+"concession": 335
+},
+"1070-1047": {
+"standard": 560,
+"business": 1040,
+"free": 540,
+"concession": 280
+},
+"1070-1050": {
+"standard": 410,
+"business": 820,
+"free": 395,
+"concession": 205
+},
+"1070-1060": {
+"standard": 140,
+"business": 410,
+"free": 135,
+"concession": 70
+}
+}
+}

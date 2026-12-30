@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copied from DSH Go companion_widget_info.xml, commit da15c4d81, AGPL-3.0 (see stack/third_party/NOTICES.md). -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/room_widget_description"
+    android:initialLayout="@layout/room_widget"
+    android:minWidth="180dp"
+    android:minHeight="72dp"
+    android:minResizeWidth="140dp"
+    android:minResizeHeight="64dp"
+    android:previewImage="@mipmap/ic_launcher"
+    android:previewLayout="@layout/room_widget"
+    android:resizeMode="horizontal|vertical"
+    android:targetCellWidth="3"
+    android:targetCellHeight="1"
+    android:updatePeriodMillis="1800000"
+    android:widgetCategory="home_screen" />

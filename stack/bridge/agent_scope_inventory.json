@@ -1,0 +1,155 @@
+{
+ "note": "她讀網頁時本機管理網址的盤點（agent_scope.RULES 的依據）。改路由後跑 stack/evals/endpoint_inventory.py 比對；verdict＝read 是照讀，其他是擋下的規則名。",
+ "services": {
+  "15950": {
+   "name": "xl-host（xl_host.py）",
+   "routes": [
+    {
+     "method": "POST",
+     "path": "/early",
+     "verdict": "xlhost_write"
+    },
+    {
+     "method": "POST",
+     "path": "/embed",
+     "verdict": "xlhost_write"
+    },
+    {
+     "method": "GET",
+     "path": "/health",
+     "verdict": "read"
+    },
+    {
+     "method": "POST",
+     "path": "/heartbeat",
+     "verdict": "xlhost_write"
+    },
+    {
+     "method": "GET",
+     "path": "/outbox",
+     "verdict": "xlhost_outbox"
+    },
+    {
+     "method": "POST",
+     "path": "/outbox/ack",
+     "verdict": "xlhost_write"
+    },
+    {
+     "method": "POST",
+     "path": "/receive",
+     "verdict": "xlhost_write"
+    },
+    {
+     "method": "POST",
+     "path": "/rotate",
+     "verdict": "xlhost_write"
+    },
+    {
+     "method": "POST",
+     "path": "/tasks",
+     "verdict": "xlhost_write"
+    },
+    {
+     "method": "POST",
+     "path": "/test-inbound",
+     "verdict": "xlhost_write"
+    },
+    {
+     "method": "POST",
+     "path": "/wake",
+     "verdict": "xlhost_write"
+    }
+   ]
+  },
+  "18791": {
+   "name": "bridge（app.py）",
+   "routes": [
+    {
+     "method": "GET",
+     "path": "/health",
+     "verdict": "read"
+    },
+    {
+     "method": "GET",
+     "path": "/panel",
+     "verdict": "read"
+    },
+    {
+     "method": "POST",
+     "path": "/panel/api/act",
+     "verdict": "bridge_write"
+    },
+    {
+     "method": "POST",
+     "path": "/panel/api/diary",
+     "verdict": "bridge_write"
+    },
+    {
+     "method": "POST",
+     "path": "/panel/api/pet_chats",
+     "verdict": "bridge_write"
+    },
+    {
+     "method": "GET",
+     "path": "/panel/api/state",
+     "verdict": "bridge_panel_api"
+    },
+    {
+     "method": "GET",
+     "path": "/panel/api/status",
+     "verdict": "bridge_panel_api"
+    },
+    {
+     "method": "GET",
+     "path": "/panel/diary",
+     "verdict": "read"
+    },
+    {
+     "method": "POST",
+     "path": "/pet/chat",
+     "verdict": "bridge_write"
+    },
+    {
+     "method": "GET",
+     "path": "/pet/mood",
+     "verdict": "read"
+    },
+    {
+     "method": "POST",
+     "path": "/pet/v1/asr",
+     "verdict": "bridge_write"
+    },
+    {
+     "method": "POST",
+     "path": "/pet/v1/chat/completions",
+     "verdict": "bridge_write"
+    },
+    {
+     "method": "GET",
+     "path": "/pet/v1/models",
+     "verdict": "read"
+    },
+    {
+     "method": "GET",
+     "path": "/webhooks/ig",
+     "verdict": "bridge_webhooks"
+    },
+    {
+     "method": "POST",
+     "path": "/webhooks/{name}",
+     "verdict": "bridge_write"
+    },
+    {
+     "method": "POST",
+     "path": "/xl/recall/think",
+     "verdict": "bridge_write"
+    }
+   ]
+  },
+  "18792": {
+   "name": "DSH 主服務",
+   "routes": null,
+   "whole_port": "寫入全擋（dsh_write）；/config、/profiles 全擋（dsh_admin）；其他 GET 照讀"
+  }
+ }
+}

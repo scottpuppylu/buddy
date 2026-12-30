@@ -1,0 +1,294 @@
+{
+ "note": "測試用金鑰，和正式環境無關。格式見 stack/bridge/APP1_PROTOCOL.md。ok=true 要解得開且等於 payload；ok=false 一律要拒絕。",
+ "version": 1,
+ "open": [
+  {
+   "name": "pair 請求",
+   "key": "dhxPd8pQXt8Kll7S1JoP1aHRjqb90gSqO8mHRJtVG8M",
+   "kid": "pair.TESTcode00000001",
+   "typ": "xl1+req",
+   "htu": "/app/v1/pair",
+   "jti": "0b7a5f0e-3a44-4d0e-8f57-5f0f6b1f2a01",
+   "token": "eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIiwia2lkIjoicGFpci5URVNUY29kZTAwMDAwMDAxIiwidHlwIjoieGwxK3JlcSIsImh0dSI6Ii9hcHAvdjEvcGFpciIsImp0aSI6IjBiN2E1ZjBlLTNhNDQtNGQwZS04ZjU3LTVmMGY2YjFmMmEwMSJ9..QsO1L3yxUP0z0XL8.ZTkAPQ8FEGpRVcRZSe4S7LZJQ3Cf072a0xsFJw7WtYC5gVZqxrga_yH2fyYRUBo26bPl8n9W0HIr6MrL00hUe7rB0yfl.An2tra-K_yy3uCi8xm1NyQ",
+   "ok": true,
+   "payload": {
+    "install": "6f1c2a52-7d0e-4c58-9a53-1d6f0a3b9c11",
+    "device": "Pixel 8"
+   }
+  },
+  {
+   "name": "pair 回應",
+   "key": "dhxPd8pQXt8Kll7S1JoP1aHRjqb90gSqO8mHRJtVG8M",
+   "kid": "pair.TESTcode00000001",
+   "typ": "xl1+res",
+   "htu": "/app/v1/pair",
+   "jti": "0b7a5f0e-3a44-4d0e-8f57-5f0f6b1f2a01",
+   "token": "eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIiwia2lkIjoicGFpci5URVNUY29kZTAwMDAwMDAxIiwidHlwIjoieGwxK3JlcyIsImh0dSI6Ii9hcHAvdjEvcGFpciIsImp0aSI6IjBiN2E1ZjBlLTNhNDQtNGQwZS04ZjU3LTVmMGY2YjFmMmEwMSJ9..EsW2yfO3hNB-FbrA.Gt2vJ3oFO1VdGZWgXBBSzXAINbUP2W5RbnLe2KO3oO9rY2-f622Xa-8QtA06wzh6nMqMvEH-E6wZoYlZY5wfJ17yzReN179vxdV9Ro8nMpMh6Na5T4SMDZkC_tMsAQ8VAj7c-jjS92EJ1ZjYjDJKW0aQ6mw67g.x0li4l1ydMs8ZQRa5h6LmQ",
+   "ok": true,
+   "payload": {
+    "device_id": "d.TESTdevice000001",
+    "key": "ubtnXyvy8V0zeI6HdK_Xt5CMoWPLrPkRgKI1bT4s_T4",
+    "box": "TESTbox1",
+    "last_seq": 120
+   }
+  },
+  {
+   "name": "messages 請求",
+   "key": "ubtnXyvy8V0zeI6HdK_Xt5CMoWPLrPkRgKI1bT4s_T4",
+   "kid": "d.TESTdevice000001",
+   "typ": "xl1+req",
+   "htu": "/app/v1/messages",
+   "jti": "0b7a5f0e-3a44-4d0e-8f57-5f0f6b1f2a01",
+   "token": "eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIiwia2lkIjoiZC5URVNUZGV2aWNlMDAwMDAxIiwidHlwIjoieGwxK3JlcSIsImh0dSI6Ii9hcHAvdjEvbWVzc2FnZXMiLCJqdGkiOiIwYjdhNWYwZS0zYTQ0LTRkMGUtOGY1Ny01ZjBmNmIxZjJhMDEifQ..X2uF8OUaeFO_CMsf.FBhxxxqm1e58S_DXAPfc-2M6u--8EWJfGBkQgVuZUVDj7VXYzUfk8-OpBUpEnbBndOscHrK4ZxJaZha9zoPtJkkD5rl5vlyD3JOfKQP05j7Fnr9d_OOdwTE2MrZAcXaFr64GIBxWcQTwo1DeRR2UDiJ0exvTx_f1WFyvfvGC279Li5Flgs--1lpfIxk.sitFWQgt0gBKUJzL0GPh-w",
+   "ok": true,
+   "payload": {
+    "id": "2f0d8a3e-91b7-4a38-8a0c-0f4f8f4fd001",
+    "text": "明天要去看牙 😖\n記得提醒我",
+    "quote": null,
+    "files": [],
+    "sent_at": 1797600000
+   }
+  },
+  {
+   "name": "messages 回應",
+   "key": "ubtnXyvy8V0zeI6HdK_Xt5CMoWPLrPkRgKI1bT4s_T4",
+   "kid": "d.TESTdevice000001",
+   "typ": "xl1+res",
+   "htu": "/app/v1/messages",
+   "jti": "0b7a5f0e-3a44-4d0e-8f57-5f0f6b1f2a01",
+   "token": "eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIiwia2lkIjoiZC5URVNUZGV2aWNlMDAwMDAxIiwidHlwIjoieGwxK3JlcyIsImh0dSI6Ii9hcHAvdjEvbWVzc2FnZXMiLCJqdGkiOiIwYjdhNWYwZS0zYTQ0LTRkMGUtOGY1Ny01ZjBmNmIxZjJhMDEifQ.._CI16_ySEKFCHGex.Cv3keKYLZS_GlJ9E-1QBKqNq4ShTLuCLjBRrPYkfctA24Yr3uXCt.jhWWGqRdVMjq_mCjS9RRKA",
+   "ok": true,
+   "payload": {
+    "ok": true,
+    "duplicate": false,
+    "seq": 121
+   }
+  },
+  {
+   "name": "events 回應",
+   "key": "ubtnXyvy8V0zeI6HdK_Xt5CMoWPLrPkRgKI1bT4s_T4",
+   "kid": "d.TESTdevice000001",
+   "typ": "xl1+res",
+   "htu": "/app/v1/events",
+   "jti": "0b7a5f0e-3a44-4d0e-8f57-5f0f6b1f2a01",
+   "token": "eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIiwia2lkIjoiZC5URVNUZGV2aWNlMDAwMDAxIiwidHlwIjoieGwxK3JlcyIsImh0dSI6Ii9hcHAvdjEvZXZlbnRzIiwianRpIjoiMGI3YTVmMGUtM2E0NC00ZDBlLThmNTctNWYwZjZiMWYyYTAxIn0..Ls9ZbdV0O4tluRKG.FotKJis9wcgLgiwEi8OVGjxEKkPe_LtDhF3rq58wV92dJpd4lrjIteuqF3P2F2lIXaKeRVg4YMc6-rmgBWvoJoQp9tGaL6zgN6sDs8eDl1HSTufVyYwA7LJulKse-0M5-hu4NYutNZypO09eWeSn1xpFK741pcq3z8FAPtm1C-3O5WPMjk98-bdd0PEeA_y9_RLcqfBOwqJ-EKJlgU3JlPf2jRB9IS4VDDF3WuU95jDt-JlQ_griwFOFGCH8_bZDAydYk1OIXQP3BZruRNTQFV4bOuDGXak8ZqGZRo43xOg-rxYy1Ctmu7j2Eca6okJrrR7e-SSVx-jw7wcwQE0zGhn8F0gJMrdv4_DRewFcuGfb6ysIMDjgnreDhesE5zTYMT8oUvK1uKLzNFixlTZ-sXuaiX9HyoQ1WfR2aP7zjwVbTxCY7oavFOp3WQ.-kd36gMqAcjl2IpNebO15g",
+   "ok": true,
+   "payload": {
+    "box": "TESTbox1",
+    "items": [
+     {
+      "seq": 123,
+      "key": "xlh-app-1:0",
+      "role": "her",
+      "kind": "reply",
+      "request_id": "xlh-app-1",
+      "text": "剛剛看到一隻很胖的貓",
+      "part": 0,
+      "total": 2,
+      "files": [],
+      "at": 1797600000,
+      "actions": [
+       {
+        "type": "approve",
+        "label": "✅ 照這樣做",
+        "token": "0a1b2c3d"
+       }
+      ]
+     }
+    ],
+    "more": false,
+    "last_seq": 123,
+    "typing": false,
+    "addr": null
+   }
+  },
+  {
+   "name": "換網址",
+   "key": "ubtnXyvy8V0zeI6HdK_Xt5CMoWPLrPkRgKI1bT4s_T4",
+   "kid": "d.TESTdevice000001",
+   "typ": "xl1+addr",
+   "htu": "addr",
+   "jti": "0b7a5f0e-3a44-4d0e-8f57-5f0f6b1f2a01",
+   "token": "eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIiwia2lkIjoiZC5URVNUZGV2aWNlMDAwMDAxIiwidHlwIjoieGwxK2FkZHIiLCJodHUiOiJhZGRyIiwianRpIjoiMGI3YTVmMGUtM2E0NC00ZDBlLThmNTctNWYwZjZiMWYyYTAxIn0..OzWNTlEL5JTzLFxQ.EJZTVigsZuAsD84_HFlcFknVniFdT2XX60AlnwOfUXMrv81y_8jKvY1neymTsysUhRB_Yvb0eA.6wsXCMkKZQ6nPSoznmFsCw",
+   "ok": true,
+   "payload": {
+    "url": "https://example-words.trycloudflare.com",
+    "n": 5
+   }
+  },
+  {
+   "name": "密文改一個字",
+   "key": "ubtnXyvy8V0zeI6HdK_Xt5CMoWPLrPkRgKI1bT4s_T4",
+   "kid": "d.TESTdevice000001",
+   "typ": "xl1+req",
+   "htu": "/app/v1/messages",
+   "jti": "0b7a5f0e-3a44-4d0e-8f57-5f0f6b1f2a01",
+   "token": "eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIiwia2lkIjoiZC5URVNUZGV2aWNlMDAwMDAxIiwidHlwIjoieGwxK3JlcSIsImh0dSI6Ii9hcHAvdjEvbWVzc2FnZXMiLCJqdGkiOiIwYjdhNWYwZS0zYTQ0LTRkMGUtOGY1Ny01ZjBmNmIxZjJhMDEifQ..X2uF8OUaeFO_CMsf.ABhxxxqm1e58S_DXAPfc-2M6u--8EWJfGBkQgVuZUVDj7VXYzUfk8-OpBUpEnbBndOscHrK4ZxJaZha9zoPtJkkD5rl5vlyD3JOfKQP05j7Fnr9d_OOdwTE2MrZAcXaFr64GIBxWcQTwo1DeRR2UDiJ0exvTx_f1WFyvfvGC279Li5Flgs--1lpfIxk.sitFWQgt0gBKUJzL0GPh-w",
+   "ok": false,
+   "why": "decrypt"
+  },
+  {
+   "name": "別把金鑰加的",
+   "key": "ubtnXyvy8V0zeI6HdK_Xt5CMoWPLrPkRgKI1bT4s_T4",
+   "kid": "d.TESTdevice000001",
+   "typ": "xl1+req",
+   "htu": "/app/v1/messages",
+   "jti": "0b7a5f0e-3a44-4d0e-8f57-5f0f6b1f2a01",
+   "token": "eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIiwia2lkIjoiZC5URVNUZGV2aWNlMDAwMDAxIiwidHlwIjoieGwxK3JlcSIsImh0dSI6Ii9hcHAvdjEvbWVzc2FnZXMiLCJqdGkiOiIwYjdhNWYwZS0zYTQ0LTRkMGUtOGY1Ny01ZjBmNmIxZjJhMDEifQ..lWVJEa5AywOgMVeQ.zuenRCvsWA0dOsM53wCJckf4Wm8CR_ThtdqPGMzzUkElHf4y6v7MT3pKsFvGB3YG7KsMiA_fl6AhReRXK9JxQQE4eVIVMQFAgoik6xwDZqaPOlayDn4vTb91145XZ7IKB-952LuplItDylFMnt9LbvzqW5AC0eJUZVVOnejjhOnjtAc9NgJNjQpirGQ.Umizsj7E_QtBfxWyUrrknw",
+   "ok": false,
+   "why": "decrypt"
+  },
+  {
+   "name": "拿 messages 的包當 ack",
+   "key": "ubtnXyvy8V0zeI6HdK_Xt5CMoWPLrPkRgKI1bT4s_T4",
+   "kid": "d.TESTdevice000001",
+   "typ": "xl1+req",
+   "htu": "/app/v1/ack",
+   "jti": "0b7a5f0e-3a44-4d0e-8f57-5f0f6b1f2a01",
+   "token": "eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIiwia2lkIjoiZC5URVNUZGV2aWNlMDAwMDAxIiwidHlwIjoieGwxK3JlcSIsImh0dSI6Ii9hcHAvdjEvbWVzc2FnZXMiLCJqdGkiOiIwYjdhNWYwZS0zYTQ0LTRkMGUtOGY1Ny01ZjBmNmIxZjJhMDEifQ..X2uF8OUaeFO_CMsf.FBhxxxqm1e58S_DXAPfc-2M6u--8EWJfGBkQgVuZUVDj7VXYzUfk8-OpBUpEnbBndOscHrK4ZxJaZha9zoPtJkkD5rl5vlyD3JOfKQP05j7Fnr9d_OOdwTE2MrZAcXaFr64GIBxWcQTwo1DeRR2UDiJ0exvTx_f1WFyvfvGC279Li5Flgs--1lpfIxk.sitFWQgt0gBKUJzL0GPh-w",
+   "ok": false,
+   "why": "binding"
+  },
+  {
+   "name": "拿請求當回應",
+   "key": "ubtnXyvy8V0zeI6HdK_Xt5CMoWPLrPkRgKI1bT4s_T4",
+   "kid": "d.TESTdevice000001",
+   "typ": "xl1+res",
+   "htu": "/app/v1/messages",
+   "jti": "0b7a5f0e-3a44-4d0e-8f57-5f0f6b1f2a01",
+   "token": "eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIiwia2lkIjoiZC5URVNUZGV2aWNlMDAwMDAxIiwidHlwIjoieGwxK3JlcSIsImh0dSI6Ii9hcHAvdjEvbWVzc2FnZXMiLCJqdGkiOiIwYjdhNWYwZS0zYTQ0LTRkMGUtOGY1Ny01ZjBmNmIxZjJhMDEifQ..X2uF8OUaeFO_CMsf.FBhxxxqm1e58S_DXAPfc-2M6u--8EWJfGBkQgVuZUVDj7VXYzUfk8-OpBUpEnbBndOscHrK4ZxJaZha9zoPtJkkD5rl5vlyD3JOfKQP05j7Fnr9d_OOdwTE2MrZAcXaFr64GIBxWcQTwo1DeRR2UDiJ0exvTx_f1WFyvfvGC279Li5Flgs--1lpfIxk.sitFWQgt0gBKUJzL0GPh-w",
+   "ok": false,
+   "why": "binding"
+  },
+  {
+   "name": "別支手機的包",
+   "key": "ubtnXyvy8V0zeI6HdK_Xt5CMoWPLrPkRgKI1bT4s_T4",
+   "kid": "d.OTHERdevice00001",
+   "typ": "xl1+req",
+   "htu": "/app/v1/messages",
+   "jti": "0b7a5f0e-3a44-4d0e-8f57-5f0f6b1f2a01",
+   "token": "eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIiwia2lkIjoiZC5URVNUZGV2aWNlMDAwMDAxIiwidHlwIjoieGwxK3JlcSIsImh0dSI6Ii9hcHAvdjEvbWVzc2FnZXMiLCJqdGkiOiIwYjdhNWYwZS0zYTQ0LTRkMGUtOGY1Ny01ZjBmNmIxZjJhMDEifQ..X2uF8OUaeFO_CMsf.FBhxxxqm1e58S_DXAPfc-2M6u--8EWJfGBkQgVuZUVDj7VXYzUfk8-OpBUpEnbBndOscHrK4ZxJaZha9zoPtJkkD5rl5vlyD3JOfKQP05j7Fnr9d_OOdwTE2MrZAcXaFr64GIBxWcQTwo1DeRR2UDiJ0exvTx_f1WFyvfvGC279Li5Flgs--1lpfIxk.sitFWQgt0gBKUJzL0GPh-w",
+   "ok": false,
+   "why": "binding"
+  },
+  {
+   "name": "events 請求（帶 guard）",
+   "key": "ubtnXyvy8V0zeI6HdK_Xt5CMoWPLrPkRgKI1bT4s_T4",
+   "kid": "d.TESTdevice000001",
+   "typ": "xl1+req",
+   "htu": "/app/v1/events",
+   "jti": "0b7a5f0e-3a44-4d0e-8f57-5f0f6b1f2a01",
+   "token": "eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIiwia2lkIjoiZC5URVNUZGV2aWNlMDAwMDAxIiwidHlwIjoieGwxK3JlcSIsImh0dSI6Ii9hcHAvdjEvZXZlbnRzIiwianRpIjoiMGI3YTVmMGUtM2E0NC00ZDBlLThmNTctNWYwZjZiMWYyYTAxIn0..x6rl4WPdr4xo_iKt.37mQ4hYUOC6qBhlKhUU8doCIbd99NohqXVEDsIV5Yh3vMAu4qSUNhlDiAWOVqD778l69F9ndf2JNJLuIRzhoAAFy9vyxpU1FI7Zryl_nnKheRIbszo6-FcS299baM9SVzmt8X0uKDATTcNUnmROZbStkqOLjV-kiRxJ6sycQx0Moyz0j870DRM_e0Y4LotuvST3YIgRjTbh1Id3mZWVg-kYQWD6XVZwvU8KI37yzGdS8oMVYKIo_hx_X0JtInrU_Ho_B1ydXAnQB11fv4MtyKXyBF8A7ra0aUjA.iEs-2K_jywyGQplwXtQbgg",
+   "ok": true,
+   "payload": {
+    "box": "TESTbox1",
+    "after": 120,
+    "wait": 25,
+    "typing": false,
+    "addr_n": 3,
+    "guard": {
+     "id": "7d9f2b64-5c1e-4b7a-9f10-2a6e8c3d4b55",
+     "last_at": 1797600000,
+     "counts": {
+      "bad_response": 2,
+      "bad_pair_link": 0,
+      "bad_addr_link": 1,
+      "bad_item": 3
+     }
+    }
+   }
+  },
+  {
+   "name": "events 回應（帶 guard_ok）",
+   "key": "ubtnXyvy8V0zeI6HdK_Xt5CMoWPLrPkRgKI1bT4s_T4",
+   "kid": "d.TESTdevice000001",
+   "typ": "xl1+res",
+   "htu": "/app/v1/events",
+   "jti": "0b7a5f0e-3a44-4d0e-8f57-5f0f6b1f2a01",
+   "token": "eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIiwia2lkIjoiZC5URVNUZGV2aWNlMDAwMDAxIiwidHlwIjoieGwxK3JlcyIsImh0dSI6Ii9hcHAvdjEvZXZlbnRzIiwianRpIjoiMGI3YTVmMGUtM2E0NC00ZDBlLThmNTctNWYwZjZiMWYyYTAxIn0..5wss9D4unk38KPp6.Cn6RS2CzrRxyUvpweQNCscQFk7JWZTEAfVFErP72oxrkNwt5E4Ua4iLkkfAmdMBtmfE92U7P4ePVXzhbRFDhd1Unvz4dejGcZarhoKDTOqlywuEr2KsZwAQW0HG54SfrhI06_sbMkR6YL_hHKW5krZQ_sIbZyN1MgOpKI51RJ0f_94Jy_mY.V0OdzH3hiHceKnr2_fWl-A",
+   "ok": true,
+   "payload": {
+    "box": "TESTbox1",
+    "items": [],
+    "more": false,
+    "last_seq": 120,
+    "typing": false,
+    "addr": null,
+    "guard_ok": "7d9f2b64-5c1e-4b7a-9f10-2a6e8c3d4b55"
+   }
+  }
+ ],
+ "pair_links": [
+  {
+   "text": "buddy://pair?v=1&k=dhxPd8pQXt8Kll7S1JoP1aHRjqb90gSqO8mHRJtVG8M&s=TESTcode00000001&n=%E5%A4%A5%E4%BC%B4&a=https%3A%2F%2Fexample-words.trycloudflare.com",
+   "ok": true,
+   "key": "dhxPd8pQXt8Kll7S1JoP1aHRjqb90gSqO8mHRJtVG8M",
+   "code": "TESTcode00000001",
+   "name": "夥伴",
+   "addresses": [
+    "https://example-words.trycloudflare.com"
+   ]
+  },
+  {
+   "text": "buddy://pair?v=2&k=dhxPd8pQXt8Kll7S1JoP1aHRjqb90gSqO8mHRJtVG8M&s=TESTcode00000001&n=%E5%A4%A5%E4%BC%B4&a=https%3A%2F%2Fexample-words.trycloudflare.com",
+   "ok": false
+  },
+  {
+   "text": "dshgo://pair?v=1&k=dhxPd8pQXt8Kll7S1JoP1aHRjqb90gSqO8mHRJtVG8M&s=TESTcode00000001&n=%E5%A4%A5%E4%BC%B4&a=https%3A%2F%2Fexample-words.trycloudflare.com",
+   "ok": false
+  },
+  {
+   "text": "buddy://pair?v=1&k=dhxPd8pQXt8Kll7S1JoP1aHRjqb90gSqO8mHRJt&s=TESTcode00000001&n=%E5%A4%A5%E4%BC%B4&a=https%3A%2F%2Fexample-words.trycloudflare.com",
+   "ok": false
+  },
+  {
+   "text": "https://example.com/",
+   "ok": false
+  }
+ ],
+ "address_updates": [
+  {
+   "name": "比較新，換",
+   "key": "ubtnXyvy8V0zeI6HdK_Xt5CMoWPLrPkRgKI1bT4s_T4",
+   "device_id": "d.TESTdevice000001",
+   "known_n": 4,
+   "token": "eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIiwia2lkIjoiZC5URVNUZGV2aWNlMDAwMDAxIiwidHlwIjoieGwxK2FkZHIiLCJodHUiOiJhZGRyIiwianRpIjoiMGI3YTVmMGUtM2E0NC00ZDBlLThmNTctNWYwZjZiMWYyYTAxIn0..OzWNTlEL5JTzLFxQ.EJZTVigsZuAsD84_HFlcFknVniFdT2XX60AlnwOfUXMrv81y_8jKvY1neymTsysUhRB_Yvb0eA.6wsXCMkKZQ6nPSoznmFsCw",
+   "result": {
+    "url": "https://example-words.trycloudflare.com",
+    "n": 5
+   }
+  },
+  {
+   "name": "同一個號碼重播，不換",
+   "key": "ubtnXyvy8V0zeI6HdK_Xt5CMoWPLrPkRgKI1bT4s_T4",
+   "device_id": "d.TESTdevice000001",
+   "known_n": 5,
+   "token": "eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIiwia2lkIjoiZC5URVNUZGV2aWNlMDAwMDAxIiwidHlwIjoieGwxK2FkZHIiLCJodHUiOiJhZGRyIiwianRpIjoiMGI3YTVmMGUtM2E0NC00ZDBlLThmNTctNWYwZjZiMWYyYTAxIn0..OzWNTlEL5JTzLFxQ.EJZTVigsZuAsD84_HFlcFknVniFdT2XX60AlnwOfUXMrv81y_8jKvY1neymTsysUhRB_Yvb0eA.6wsXCMkKZQ6nPSoznmFsCw",
+   "result": null
+  },
+  {
+   "name": "舊的重播，不換",
+   "key": "ubtnXyvy8V0zeI6HdK_Xt5CMoWPLrPkRgKI1bT4s_T4",
+   "device_id": "d.TESTdevice000001",
+   "known_n": 5,
+   "token": "eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIiwia2lkIjoiZC5URVNUZGV2aWNlMDAwMDAxIiwidHlwIjoieGwxK2FkZHIiLCJodHUiOiJhZGRyIiwianRpIjoiMGI3YTVmMGUtM2E0NC00ZDBlLThmNTctNWYwZjZiMWYyYTAxIn0..A-CnDckBO1Q1Zk4Q.gp3FfssWehaIJt_7_SIn9N9L0q5IhgHzKwa3tCgMAODqpjneDBCqad3a0UVc.qbHwVsjmY2zHF5CwDAePNA",
+   "result": null
+  },
+  {
+   "name": "假造的，不換",
+   "key": "ubtnXyvy8V0zeI6HdK_Xt5CMoWPLrPkRgKI1bT4s_T4",
+   "device_id": "d.TESTdevice000001",
+   "known_n": 4,
+   "token": "eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIiwia2lkIjoiZC5URVNUZGV2aWNlMDAwMDAxIiwidHlwIjoieGwxK2FkZHIiLCJodHUiOiJhZGRyIiwianRpIjoiMGI3YTVmMGUtM2E0NC00ZDBlLThmNTctNWYwZjZiMWYyYTAxIn0..gwHHZzYIqidifgKp.cT4tQqeuoiiFbMjIBG8S5Hre4hAvhkti_zt8t7d0L8RWvUMQnQ.uBXSzQvXscIWENRdBiGqKA",
+   "result": null
+  },
+  {
+   "name": "不是 https，不換",
+   "key": "ubtnXyvy8V0zeI6HdK_Xt5CMoWPLrPkRgKI1bT4s_T4",
+   "device_id": "d.TESTdevice000001",
+   "known_n": 4,
+   "token": "eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIiwia2lkIjoiZC5URVNUZGV2aWNlMDAwMDAxIiwidHlwIjoieGwxK2FkZHIiLCJodHUiOiJhZGRyIiwianRpIjoiMGI3YTVmMGUtM2E0NC00ZDBlLThmNTctNWYwZjZiMWYyYTAxIn0..SZ3zyU1XELD_fuY9.p7F9MHWeiKfh6CqMVwvdgs9RtPDfJaGpzMenE3YO_kjYilxut6wPFi3LyvjP_3nUz0Ebrhi4.uXtrq1uX-sqx9V3-NpL-Jg",
+   "result": null
+  }
+ ]
+}

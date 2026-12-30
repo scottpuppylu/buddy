@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- app_name 在 app/build.gradle.kts：編譯時帶進來。 -->
+    <string name="channel_link">一直連著</string>
+    <string name="channel_message">訊息</string>
+    <string name="channel_system">系統通知</string>
+    <string name="system_hidden">有新的系統通知</string>
+    <string name="link_on">一直連著，有訊息會通知你</string>
+    <string name="link_offline">連不上電腦，會自己再試</string>
+    <string name="link_rejected">這支手機沒有配對，打開 App 重新配對</string>
+    <string name="message_hidden">傳了訊息給你</string>
+    <string name="me">我</string>
+    <string name="reply">回TA</string>
+    <string name="room_widget_label">TA的房間</string>
+    <string name="room_widget_description">TA在你的桌面上，點一下去看TA</string>
+    <string name="room_widget_visit">點一下去看TA</string>
+    <string name="room_widget_asleep">睡著了</string>
+    <string name="pet_window">浮著的%1$s</string>
+    <string name="pet_on">在畫面上陪你</string>
+    <string name="pet_open_chat">跟TA說話</string>
+    <string name="pet_more">更多</string>
+    <string name="pet_ask">問一句</string>
+    <string name="pet_screenshot">截圖問</string>
+    <string name="pet_room">到TA的房間</string>
+    <string name="pet_tuck">收到邊上</string>
+    <string name="pet_snooze">今天先藏起來</string>
+    <string name="pet_today">今天</string>
+    <string name="pet_hidden_today">今天先藏起來了，明天早上再出來</string>
+    <string name="pet_put_away">收起來了，想TA的時候到設定再叫TA出來</string>
+    <string name="pet_typing">TA在想</string>
+    <string name="pet_answer">回TA</string>
+    <string name="pet_hint">跟TA說…</string>
+    <string name="pet_send">送出</string>
+    <string name="pet_see_chat">到聊天看</string>
+    <string name="pet_shot_drop">不要這張圖</string>
+    <string name="pet_shot_name">手機畫面.jpg</string>
+    <string name="pet_page_name">這一頁的文字.txt</string>
+    <string name="pet_with_page">會一起帶上這一頁的文字</string>
+    <string name="pet_picture">[圖片]</string>
+    <string name="pet_not_sent">有一句沒送到，到聊天看</string>
+    <string name="pet_expired">這個按鈕過期了</string>
+    <string name="pet_failed">連不上電腦，等一下再試</string>
+    <string name="updated">更新好了，現在是 %1$s</string>
+    <string name="updated_open">點這裡回到%1$s</string>
+</resources>

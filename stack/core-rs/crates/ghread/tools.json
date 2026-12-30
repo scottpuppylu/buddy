@@ -1,0 +1,189 @@
+[
+ {
+  "name": "gh_repo",
+  "description": "看一個公開 GitHub repo 的基本資料（說明、語言、星數、最後更新）。",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "repo": {
+     "type": "string",
+     "description": "公開 repo：owner/name 或 https://github.com/owner/name"
+    }
+   },
+   "required": [
+    "repo"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "gh_commits",
+  "description": "看公開 GitHub repo 最近的 commit（可限定路徑或分支）。",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "repo": {
+     "type": "string",
+     "description": "公開 repo：owner/name 或 https://github.com/owner/name"
+    },
+    "path": {
+     "type": "string",
+     "description": "只看這個路徑的 commit（選填）"
+    },
+    "ref": {
+     "type": "string",
+     "description": "分支或 commit（選填）"
+    },
+    "limit": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 100,
+     "description": "一頁幾筆，預設 30"
+    },
+    "page": {
+     "type": "integer",
+     "minimum": 1,
+     "description": "第幾頁，往更早翻（選填）"
+    },
+    "since": {
+     "type": "string",
+     "description": "從哪一天開始，YYYY-MM-DD（選填）"
+    },
+    "until": {
+     "type": "string",
+     "description": "到哪一天為止，YYYY-MM-DD（選填）"
+    },
+    "start": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "接著讀：上一次結果最後寫的 start 數字（選填）"
+    }
+   },
+   "required": [
+    "repo"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "gh_commit",
+  "description": "看公開 GitHub repo 某一個 commit 改了哪些檔案、訊息是什麼。",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "repo": {
+     "type": "string",
+     "description": "公開 repo：owner/name 或 https://github.com/owner/name"
+    },
+    "sha": {
+     "type": "string",
+     "description": "commit 編號"
+    },
+    "start": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "接著讀：上一次結果最後寫的 start 數字（選填）"
+    }
+   },
+   "required": [
+    "repo",
+    "sha"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "gh_file",
+  "description": "讀公開 GitHub repo 的檔案內容（path 留空＝README；資料夾會列檔名）。長檔一次一頁，照最後寫的 start 接著讀到完。",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "repo": {
+     "type": "string",
+     "description": "公開 repo：owner/name 或 https://github.com/owner/name"
+    },
+    "path": {
+     "type": "string",
+     "description": "檔案或資料夾路徑（留空＝README）"
+    },
+    "ref": {
+     "type": "string",
+     "description": "分支或 commit（選填）"
+    },
+    "start": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "接著讀：上一次結果最後寫的 start 數字（選填）"
+    }
+   },
+   "required": [
+    "repo"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "git_log",
+  "description": "看這台電腦上的 repo 的 commit（只限可以看的那幾個 repo）。要看一段時間就給 since，會把那段全部列出來；一頁列不完，照最後寫的 start 接著讀。",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "repo": {
+     "type": "string",
+     "description": "repo 資料夾名或完整路徑（只有一個時可省略）"
+    },
+    "n": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 1000,
+     "description": "最多幾筆，預設 20；給了 since 就是那段全部"
+    },
+    "since": {
+     "type": "string",
+     "description": "從哪一天開始，YYYY-MM-DD（選填）"
+    },
+    "until": {
+     "type": "string",
+     "description": "到哪一天為止，YYYY-MM-DD（選填）"
+    },
+    "start": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "接著讀：上一次結果最後寫的 start 數字（選填）"
+    },
+    "rev": {
+     "type": "string",
+     "description": "分支或 commit（選填）"
+    },
+    "path": {
+     "type": "string",
+     "description": "只看這個路徑（選填）"
+    }
+   },
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "git_show",
+  "description": "看這台電腦上 repo 的某個 commit：訊息、改了哪些檔案、改了什麼內容。長的一次一頁，照最後寫的 start 接著讀。",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "repo": {
+     "type": "string",
+     "description": "repo 資料夾名或完整路徑（只有一個時可省略）"
+    },
+    "rev": {
+     "type": "string",
+     "description": "commit 編號或分支，預設 HEAD"
+    },
+    "start": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "接著讀：上一次結果最後寫的 start 數字（選填）"
+    }
+   },
+   "additionalProperties": false
+  }
+ }
+]

@@ -1,0 +1,62 @@
+# Installs a fresh copy on a clean Windows machine and runs every test that needs no key.
+# No secrets, read-only access. Actions are pinned to a commit; the comment is the release it belongs to.
+name: windows
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: windows-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  install-and-test:
+    runs-on: windows-2025
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: powershell
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.11.9"
+          architecture: x64
+      - name: Install (what a double click on the start file does first)
+        run: |
+          powershell -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1
+          exit $LASTEXITCODE
+      - name: Install again (nothing left to do)
+        run: |
+          powershell -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1 -Check
+          exit $LASTEXITCODE
+      - name: Test packages
+        working-directory: stack/setup
+        run: |
+          & "$env:GITHUB_WORKSPACE\runtime\phone\.venv\Scripts\python.exe" -X utf8 -m pip install --require-hashes --no-deps --only-binary=:all: --no-binary=jieba -r requirements-dev.txt
+          exit $LASTEXITCODE
+      - name: Tests
+        working-directory: stack/bridge
+        env:
+          GUARD_EVENTS_LOG: "off"
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          $python = "$env:GITHUB_WORKSPACE\runtime\phone\.venv\Scripts\python.exe"
+          $env:DB_PATH = "$env:RUNNER_TEMP\bridge.sqlite3"
+          $env:LINE_MEMORY_BACKUPS = "$env:RUNNER_TEMP\backups"
+          $env:LINE_BACKUP_MIRROR = "$env:RUNNER_TEMP\mirror"
+          $bad = @()
+          foreach ($file in Get-ChildItem tests\test_*.py) {
+            $name = $file.BaseName
+            Write-Host "::group::$name"
+            cmd /c "`"$python`" -X utf8 -m unittest tests.$name 2>&1"
+            $code = $LASTEXITCODE
+            Write-Host "::endgroup::"
+            if ($code -notin 0, 5) { $bad += $name; Write-Host "FAILED $name ($code)" }
+          }
+          if ($bad.Count) { Write-Host "Failed: $($bad -join ', ')"; exit 1 }
+          Write-Host 'All tests passed.'

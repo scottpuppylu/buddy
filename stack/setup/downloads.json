@@ -1,0 +1,217 @@
+{
+  "說明": [
+    "setup.ps1 照這張表下載。網址都釘在固定的版本，下載完比大小和雜湊，不一樣就不用。",
+    "to＝放哪（從專案資料夾算起）。有 files 的是壓縮檔：只拿出列到的那幾個，每個再比一次；其他的不解。",
+    "雜湊是 SHA-256；npm 的套件用 npm 自己公布的 integrity（SHA-512，base64）。",
+    "放的位置和檔名要跟 stack/bridge 的 line_embed.py、zh_words.py、xl_host.py 一致（test_setup_files.py 會比）。"
+  ],
+  "items": [
+    {
+      "id": "embedding",
+      "name": "找記憶用的模型",
+      "what": "embeddinggemma-2 Q8（GGUF）",
+      "url": "https://huggingface.co/ggml-org/embeddinggemma-2-GGUF/resolve/6ea3e3a309d12a4779cfda98b8c19800d2d5da71/embeddinggemma-2-Q8_0.gguf",
+      "size": 309855456,
+      "sha256": "2188ac1deca4b77dffefd603c2776a9d76d9d74ec01841392982ebb840b09135",
+      "to": "runtime/models/gguf/embeddinggemma-2-Q8/embeddinggemma-2-Q8_0.gguf",
+      "license": "Apache-2.0",
+      "page": "https://huggingface.co/ggml-org/embeddinggemma-2-GGUF"
+    },
+    {
+      "id": "llama",
+      "name": "跑那個模型的程式",
+      "what": "llama.cpp b13759，官方的 Windows x64 CPU 版",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13759/llama-b13759-bin-win-cpu-x64.zip",
+      "size": 27809255,
+      "sha256": "d19bc55b02fa0d1ed29f3b7b5330b3b710a50a1c8bc63321d8b9d47fa9530027",
+      "to": "runtime/models/gguf/llama-b13759-cpu",
+      "license": "MIT",
+      "page": "https://github.com/ggml-org/llama.cpp/releases/tag/b13759",
+      "note": "官方的 CPU 版本來就沒有顯示卡（CUDA）元件。只解 llama-server.exe 和它要的 DLL，加上 OpenMP 的授權檔；壓縮檔裡其他工具（llama-cli、llama-bench、llama-quantize…）用不到，不解。",
+      "files": {
+        "ggml-base.dll": {
+          "size": 892416,
+          "sha256": "06320dc1a7561e9b9476df6363933d90642f6b485ccab941cf65755579c1a3ed"
+        },
+        "ggml-cpu-alderlake.dll": {
+          "size": 1547264,
+          "sha256": "a5af43badd61e377ec3ec51944e157e4104a622f1537d69dfd5c1ef820f4a1ee"
+        },
+        "ggml-cpu-cannonlake.dll": {
+          "size": 1784832,
+          "sha256": "25dbab26729fdd0b997b48edba157e8db01287633cf92f60e23870af212ad437"
+        },
+        "ggml-cpu-cascadelake.dll": {
+          "size": 1752576,
+          "sha256": "21276f350473d42308e2bd372ccd5d78699e87636f3eb719006d02acc2b6e73d"
+        },
+        "ggml-cpu-cooperlake.dll": {
+          "size": 1761280,
+          "sha256": "83f3afc7b987577df083cc0af3999db3c8aa511de272b3bba4dd82ee18aaa51f"
+        },
+        "ggml-cpu-haswell.dll": {
+          "size": 1555968,
+          "sha256": "bf262339a8c248beeb45808b3dc8d6d0c2d27fd7cd46bfbab78d5bcfb0c11dd3"
+        },
+        "ggml-cpu-icelake.dll": {
+          "size": 1762816,
+          "sha256": "4e9597d5150c68977bda83e5c96b98660e88027926e1b91e4dab49e3a7a5e266"
+        },
+        "ggml-cpu-ivybridge.dll": {
+          "size": 1421824,
+          "sha256": "67b79e792d15b42f1a862f4bca2d1de09bdd3b0853e75bdffcb1d114742158e4"
+        },
+        "ggml-cpu-piledriver.dll": {
+          "size": 1417216,
+          "sha256": "c81e902bb6718afd8fa0fdff421d37b04872c3cd02b4173982dd2f2f9ff1e94e"
+        },
+        "ggml-cpu-sandybridge.dll": {
+          "size": 1393664,
+          "sha256": "fa130f0eba701ea52c01f539e2f8da574a6e32d0a2bf8f2fb244dd44664986de"
+        },
+        "ggml-cpu-sapphirerapids.dll": {
+          "size": 2041344,
+          "sha256": "9beb8f98419ef415e2cabf88f5f1dc9d4e58e9101e589b10f011516cc9d55724"
+        },
+        "ggml-cpu-skylakex.dll": {
+          "size": 1776128,
+          "sha256": "7af9cc54a601910868e4a57fd589c64309882d5445a75b9dd9716686a92f8248"
+        },
+        "ggml-cpu-sse42.dll": {
+          "size": 1015808,
+          "sha256": "48f6831b70e6becd798670a109dfafeaaa571813d37cc0a4420bcdabbec7b16d"
+        },
+        "ggml-cpu-x64.dll": {
+          "size": 1003520,
+          "sha256": "f803d69eb6e79919a4c2e9df2aa5b09340b4cdabf5dd1b8df39ab80d15d3500f"
+        },
+        "ggml-cpu-zen4.dll": {
+          "size": 1772032,
+          "sha256": "6f358e6be850c873cb43f2b692d9ec04b31faf92563dac5c6e38526565c140d7"
+        },
+        "ggml-rpc.dll": {
+          "size": 253952,
+          "sha256": "d4b2e17a5f0844ec556329ec2bd90c4c9e53a579263e00d0dba4b7dbe53b4c88"
+        },
+        "ggml.dll": {
+          "size": 78848,
+          "sha256": "16cbd502a0222f4e9de3d84aba5349893405ca4e0ecd292424e20c42226b6048"
+        },
+        "libomp.dll": {
+          "size": 856064,
+          "sha256": "1e4222f195d84e7355109d778e751dfe3c085e42c947f7fe3d7853181329dd40"
+        },
+        "LICENSE-LLVM-OpenMP": {
+          "size": 19741,
+          "sha256": "fdad1758a9e1f9d5a81e18879b3406772115edc92c24bfa36b70c654f325e8e4"
+        },
+        "llama-common.dll": {
+          "size": 8970240,
+          "sha256": "3d730f4549f6860598480354de7fc2044546262ce12939ab86c60f09726b49b3"
+        },
+        "llama-server-impl.dll": {
+          "size": 10703360,
+          "sha256": "687d3294b4b09a1f123262fe13efd6bb0a6af566de5a75060e2042a1e08aa04d"
+        },
+        "llama.dll": {
+          "size": 4752384,
+          "sha256": "016e5efc24568efb8f08f51807b32a6700e5cc4a3813a67bc6d7f216043ae72b"
+        },
+        "mtmd.dll": {
+          "size": 3519488,
+          "sha256": "6654b0952bc0c4d8c3092ea2c4c2b3c4e3dddb06923f27cd487f544e41c4c47d"
+        },
+        "llama-server.exe": {
+          "size": 10240,
+          "sha256": "b86ef6f817c3fd1b1083df1bcc86161ba91b2885859362e1c9ba9c24f0cc206a"
+        }
+      }
+    },
+    {
+      "id": "jieba-dict",
+      "name": "中文字典",
+      "what": "jieba 的繁體大字典 dict.txt.big",
+      "url": "https://raw.githubusercontent.com/fxsjy/jieba/67fa2e36e72f69d9134b8a1037b83fbb070b9775/extra_dict/dict.txt.big",
+      "size": 8583143,
+      "sha256": "b16011275c42955ccd81fc1adecc93a59dbb7926af69d93fc95d4943d40f6aad",
+      "to": "runtime/models/jieba/dict.txt.big",
+      "license": "MIT",
+      "page": "https://github.com/fxsjy/jieba"
+    },
+    {
+      "id": "windows-mcp",
+      "name": "聊天引擎的外掛",
+      "what": "dsh-windows-mcp 0.2.9：沒有它，負責聊天的服務不會啟動",
+      "url": "https://registry.npmjs.org/dsh-windows-mcp/-/dsh-windows-mcp-0.2.9.tgz",
+      "size": 92942,
+      "integrity": "sha512-cTznYCDHDsbMkRoywcVyzkYnww/7m2GXNywGLZHcSrm7pfsKQHuRFlDAsbxNK3VTKD4XRukGJNPhe3f9XOp/Vw==",
+      "to": "runtime/dsh-onebrain/native/node_modules/dsh-windows-mcp",
+      "version": "0.2.9",
+      "license": "MIT",
+      "page": "https://github.com/helloHub1212/dsh-windows-mcp",
+      "note": "不用裝 Node.js。版本要剛好這一個：新版改了授權方式，桌面工具會整組不見。",
+      "files": {
+        "CHANGELOG.md": {
+          "size": 16039,
+          "sha256": "f340cc3ea0f1867d946794fa00ce3471d2d2e504f38a25c0de61a5a3286f2590"
+        },
+        "LICENSE": {
+          "size": 1085,
+          "sha256": "84ee3b6fbd24c9526b95e012890c004b095ddfd2a8e97d57ce930772d6d04701"
+        },
+        "README.md": {
+          "size": 26076,
+          "sha256": "51af0063618f740a59ff03b98564d98114db0981cbeaf4dc7afa3fbb26d52c9b"
+        },
+        "README.zh.md": {
+          "size": 24515,
+          "sha256": "5327eef8edaadb58e7d5e47f0b48cbb72459cbe3fffc78bcffe86be91ecb4bb2"
+        },
+        "cordis.patch.yml": {
+          "size": 4162,
+          "sha256": "c457362a31403877d668da683199a15fb7f6bad3f9ce35de5cd4d549dd3f2216"
+        },
+        "lib/client.js": {
+          "size": 90606,
+          "sha256": "af43862a9bae4f3575f5cd28c45a8f5e150d93e6893d57c1a3fa00e0c3994205"
+        },
+        "lib/dependency.js": {
+          "size": 27312,
+          "sha256": "8d0bd59649c03ecd875dddeda38a745e23c228d9ab9b857dbff24826872e1c2d"
+        },
+        "lib/desktop-probe.js": {
+          "size": 8314,
+          "sha256": "c348693ab3b30e8f0262d3294041ca565e8a5b6dc6d5ab4447dc8b291500b85f"
+        },
+        "lib/index.js": {
+          "size": 55176,
+          "sha256": "16d15dacb2bffd6318e108eff5e10b774634df8c59afff5ea963ca3cddcc0ee7"
+        },
+        "lib/installs.js": {
+          "size": 8237,
+          "sha256": "22503d7f944a8b3fd12de8695034ea096dd3a5c4aa621df079242e00f199d571"
+        },
+        "lib/mirrors.js": {
+          "size": 10462,
+          "sha256": "ba21e40e26292734d9f8924593145240463dd66849f2bc48b78fef424dbb324f"
+        },
+        "lib/pypi.js": {
+          "size": 6546,
+          "sha256": "43de574a579669410409f375697254ae3d77c495631397d45f486fef5ecd92f1"
+        },
+        "lib/settings.js": {
+          "size": 11984,
+          "sha256": "79ee46fd748d575065a182590b3971c72cbdd12477c8ad4e11640f38f2ab556d"
+        },
+        "lib/updater.js": {
+          "size": 20722,
+          "sha256": "c31dbb46e61ae1457582eb8e1a0255f7c5ea36c73d5460947f0e08adf3045669"
+        },
+        "package.json": {
+          "size": 1489,
+          "sha256": "29039e485ff4b1078fd4ad4e412e0352002112566d3402d73ca78ee814a8abbb"
+        }
+      }
+    }
+  ]
+}
